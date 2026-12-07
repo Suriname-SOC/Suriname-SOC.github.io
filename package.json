@@ -11,12 +11,12 @@
     "check:bouw": "python3 bron/bouw.py && git diff --exit-code -- '*.html'"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "@cspell/dict-nl-nl": "^2.4.0",
-    "@lhci/cli": "^0.14.0",
-    "@playwright/test": "^1.65.1",
-    "cspell": "^8.17.0",
-    "html-validate": "^9.4.0",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "cspell": "^10.7.0",
+    "html-validate": "^11.25.0",
     "http-server": "^14.1.1"
   }
 }
