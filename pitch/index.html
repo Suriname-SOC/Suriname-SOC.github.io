@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl"><head>
+<meta name="robots" content="noindex, follow">
 <script src="presentatie_files/libs/clipboard/clipboard.min.js"></script>
 <script src="presentatie_files/libs/quarto-html/tabby.min.js"></script>
 <script src="presentatie_files/libs/quarto-html/popper.min.js"></script>
@@ -10,8 +11,8 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Christiaan Verhoef &amp; Erwin Hendriks">
-  <meta name="dcterms.date" content="2026-11-16">
-  <title>Wie neemt de telefoon op?</title>
+  <meta name="dcterms.date" content="2026-11-20">
+  <title>Eerst bewijzen, dan bouwen</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,8 +36,9 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="presentatie_files/libs/revealjs/dist/theme/quarto-1151894aeb5587fa64cd0ea499c8a443.css">
+  <link rel="stylesheet" href="presentatie_files/libs/revealjs/dist/theme/quarto-a95150a3840e70295b89ff6926b6f3dd.css">
   <link href="presentatie_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="presentatie_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="presentatie_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -132,14 +134,44 @@
   @font-face { font-family: "Bricolage Grotesque"; src: url("beeld/fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
   @font-face { font-family: "Public Sans"; src: url("beeld/fonts/public-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
   </style>
+  <script>
+  /* Ontwerpsysteem presentatie: sectienaam als kicker boven elke titel, nummer op sectieslides,
+     en een klasse op .reveal als de huidige slide donker is (voor het slidenummer). */
+  document.addEventListener("DOMContentLoaded", function () {
+    var kicker = "SOC Suriname", nr = 0;
+    document.querySelectorAll(".reveal .slides section.slide").forEach(function (s) {
+      if (s.classList.contains("level1")) {
+        nr += 1;
+        var h = s.querySelector("h1");
+        if (h) kicker = h.textContent.trim();
+        s.dataset.nr = String(nr).padStart(2, "0");
+      } else {
+        s.dataset.kicker = kicker;
+        var h2 = s.querySelector(":scope > h2");
+        if (h2) h2.dataset.kicker = kicker;
+      }
+    });
+  });
+  window.addEventListener("load", function () {
+    if (!window.Reveal) return;
+    var mark = function () {
+      var s = Reveal.getCurrentSlide();
+      var el = document.querySelector(".reveal");
+      if (el) el.classList.toggle("donker-actief", !!s && s.matches(".donker, .level1, #title-slide"));
+    };
+    Reveal.on("slidechanged", mark);
+    Reveal.on("ready", mark);
+    mark();
+  });
+  </script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Wie neemt de telefoon op?</h1>
-  <p class="subtitle">Een lokaal SOC en Cyber Academy voor Suriname</p>
+  <h1 class="title">Eerst bewijzen, dan bouwen</h1>
+  <p class="subtitle">KOMPAS (werknaam): een Cyber Academy voor Suriname, trede voor trede</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -149,14 +181,19 @@ Christiaan Verhoef &amp; Erwin Hendriks
 </div>
 </div>
 
-  <p class="date">16 november 2026</p>
+  <p class="date">20 november 2026</p>
+</section>
+<section>
+<section id="het-probleem" class="title-slide slide level1 center">
+<h1>Het probleem</h1>
+
 </section>
 <section id="het-academisch-ziekenhuis-paramaribo" class="slide level2 donker">
 <h2>Het Academisch Ziekenhuis, Paramaribo</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p>Het Academisch Ziekenhuis Paramaribo werd getroffen door ransomware <span class="bronref">(<a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="AZP getroffen door ransomware; slachtoffers moeten terugvallen op dure buitenlandse expertise.">ict-as.sr</a><sup><a href="kopie/ictas-ransomware.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>.</p>
-<p>Wie belt een ziekenhuis dan, midden in de nacht? Er is in Suriname geen SOC dat meekijkt.</p>
+<p>Het Academisch Ziekenhuis Paramaribo werd getroffen door ransomware <span class="bronref">(<a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="AZP getroffen door ransomware; slachtoffers moeten terugvallen op dure buitenlandse expertise.">ict-as.sr</a><sup><a href="https://web.archive.org/web/20261116140851/https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>.</p>
+<p>Wie helpt een ziekenhuis dan, midden in de nacht?</p>
 <p>En het ziekenhuis staat niet alleen.</p>
 </div><div class="column" style="width:45%;">
 <p><img data-src="beeld/azp.jpg" class="beeld" alt="Het Academisch Ziekenhuis Paramaribo van buiten gezien."></p>
@@ -167,36 +204,31 @@ Christiaan Verhoef &amp; Erwin Hendriks
 <h2>Mei 2024: de overheid</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p>“Het Surinaams overheidsnetwerk ondergaat momenteel malware-aanvallen.” <span class="bronref">(<a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack" title="Overheidsnetwerk onder malware-/DDoS-aanval; DNV-CSIRT activeert protocollen met Datasur, Telesur, e-GOV en TAS.">keynews.sr</a><sup><a href="kopie/keynews-overheidsnetwerk-aanval.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></p>
-<p>De website van e-GOV gaat offline <span class="bronref">(<a href="https://www.surinametimes.com/cyber-attack-on-governments-network/" title="DDoS-aanval op overheidsnetwerk; e-GOV-website offline; status geel.">surinametimes.com</a><sup><a href="kopie/surinametimes-aanval-overheid.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>. DNV-CSIRT start de noodprotocollen, samen met Datasur, Telesur, e-GOV en TAS <span class="bronref">(<a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack" title="Overheidsnetwerk onder malware-/DDoS-aanval; DNV-CSIRT activeert protocollen met Datasur, Telesur, e-GOV en TAS.">keynews.sr</a><sup><a href="kopie/keynews-overheidsnetwerk-aanval.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>.</p>
-<p>Dit was de overheid, met een eigen CSIRT. Maar wat doet een bank, een ziekenhuis of een leverancier van Staatsolie als het bij hen gebeurt?</p>
+<p>“Het Surinaams overheidsnetwerk ondergaat momenteel malware-aanvallen.” <span class="bronref">(<a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack" title="Overheidsnetwerk onder malware-/DDoS-aanval; DNV-CSIRT activeert protocollen met Datasur, Telesur, e-GOV en TAS.">keynews.sr</a><sup><a href="https://web.archive.org/web/20251204195237/https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></p>
+<p>De website van e-GOV gaat offline <span class="bronref">(<a href="https://www.surinametimes.com/cyber-attack-on-governments-network/" title="DDoS-aanval op overheidsnetwerk; e-GOV-website offline; status geel.">surinametimes.com</a><sup><a href="https://web.archive.org/web/20241105011107/http://www.surinametimes.com/cyber-attack-on-governments-network/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>. DNV-CSIRT start de noodprotocollen, samen met Datasur, Telesur, e-GOV en TAS <span class="bronref">(<a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack" title="Overheidsnetwerk onder malware-/DDoS-aanval; DNV-CSIRT activeert protocollen met Datasur, Telesur, e-GOV en TAS.">keynews.sr</a><sup><a href="https://web.archive.org/web/20251204195237/https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>.</p>
+<p>Dit was de overheid, met een eigen CSIRT. Wat doet een bank, een ziekenhuis of een klein bedrijf als het bij hen gebeurt?</p>
 </div><div class="column" style="width:45%;">
 <p><img data-src="beeld/keynews-overheidsnetwerk.jpg" class="beeld" alt="Rood beeld van een printplaat met een open hangslot en de woorden data leak, exploit found en security."></p>
 <p><span class="bron">Beeld bij het bericht op <a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack">Keynews</a>, 30 mei 2024.</span></p>
 </div></div>
-<p><span class="bron">Elke bron is klikbaar. <em>kopie</em> is een bewaarde versie voor als de pagina offline gaat.</span></p>
+<p><span class="bron">Elke bron is klikbaar. <em>archief</em> is een bewaarde versie in het Internet Archive, voor als de pagina offline gaat.</span></p>
 </section>
-<section id="het-antwoord-nu-bellen-naar-het-buitenland" class="slide level2">
-<h2>Het antwoord nu: bellen naar het buitenland</h2>
+<section id="het-antwoord-nu-hulp-uit-het-buitenland" class="slide level2">
+<h2>Het antwoord nu: hulp uit het buitenland</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
 <p>De ICT Associatie Suriname schrijft over slachtoffers van ransomware:</p>
 <blockquote>
-<p>“Bent u eenmaal slachtoffer geworden, dan zult u helaas terug moeten vallen op <strong>dure buitenlandse expertise</strong>” <span class="bronref">(<a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="AZP getroffen door ransomware; slachtoffers moeten terugvallen op dure buitenlandse expertise.">ict-as.sr</a><sup><a href="kopie/ictas-ransomware.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></p>
+<p>“Bent u eenmaal slachtoffer geworden, dan zult u helaas terug moeten vallen op <strong>dure buitenlandse expertise</strong>” <span class="bronref">(<a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="AZP getroffen door ransomware; slachtoffers moeten terugvallen op dure buitenlandse expertise.">ict-as.sr</a><sup><a href="https://web.archive.org/web/20261116140851/https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></p>
 </blockquote>
-<p>En het gebeurt om de hoek. In juli 2025 legt ransomware de Belastingdienst van <strong>Curaçao</strong> plat <span class="bronref">(<a href="https://nltimes.nl/node/82197" title="Ransomware legt de Belastingdienst van Curaçao tijdelijk plat; meerdere overheden in de Caribische delen van het Koninkrijk getroffen.">nltimes.nl</a><sup><a href="kopie/nltimes-curacao-belastingdienst.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>.</p>
+<p>En het gebeurt om de hoek. In 2025 legt ransomware de Belastingdienst van <strong>Curaçao</strong> tijdelijk plat <span class="bronref">(<a href="https://nltimes.nl/node/82197" title="Ransomware legt de Belastingdienst van Curaçao tijdelijk plat; meerdere overheden in de Caribische delen van het Koninkrijk getroffen.">nltimes.nl</a><sup><a href="https://web.archive.org/web/20261118211158/https://nltimes.nl/2025/08/02/ransomware-attacks-cripple-government-services-across-dutch-caribbean-islands" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>.</p>
 </div><div class="column" style="width:45%;">
 <p><img data-src="beeld/ictas-ransomware.jpg" class="beeld" alt="Banner van de ICT Associatie Suriname: Ransomware, voorkom dat u het volgende slachtoffer wordt."></p>
 <p><span class="bron">Beeld bij het artikel van de <a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/">ICT Associatie Suriname</a>.</span></p>
 </div></div>
 <div class="anker">
-<p>Wie neemt in Paramaribo de telefoon op als het om 2 uur ’s nachts misgaat? Nu: niemand.</p>
+<p>Het probleem is niet alleen techniek. Suriname heeft te weinig eigen mensen die dit kunnen.</p>
 </div>
-</section>
-<section>
-<section id="het-probleem" class="title-slide slide level1 center">
-<h1>Het probleem</h1>
-
 </section>
 <section id="suriname-is-kwetsbaar-en-dat-is-gemeten" class="slide level2 metbron">
 <h2>Suriname is kwetsbaar, en dat is gemeten</h2>
@@ -212,510 +244,309 @@ Christiaan Verhoef &amp; Erwin Hendriks
 <tr class="odd">
 <td>ITU Global Cybersecurity Index 2024</td>
 <td>score 34,78 van 100, laagste groep (T4)</td>
-<td><a href="https://pulse.internetsociety.org/en/reports/SR">Internet Society Pulse</a> · <a href="kopie/isoc-pulse-suriname.pdf">kopie</a></td>
+<td><span class="bronref">(<a href="https://pulse.internetsociety.org/en/reports/SR" title="Global Cybersecurity Index 2024 (ITU): score 34,78.">pulse.internetsociety.org</a><sup><a href="https://web.archive.org/web/20261116140343/https://pulse.internetsociety.org/en/reports/SR/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>, <a href="https://ncsi.ega.ee/country/sr/" title="NCSI: score 21,67, plaats 135; GCI-tier T4. 0% op beleid, opleiding, R&amp;D, vitale infrastructuur, persoonsgegevens en crisisbeheer.">ncsi.ega.ee</a><sup><a href="https://web.archive.org/web/20261116140423/https://ncsi.ega.ee/country/sr/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></td>
 </tr>
 <tr class="even">
 <td>National Cyber Security Index</td>
 <td>21,67 · plaats 135</td>
-<td><a href="https://ncsi.ega.ee/country/sr/">NCSI</a> · <a href="kopie/ncsi-suriname.pdf">kopie</a></td>
+<td><span class="bronref">(<a href="https://ncsi.ega.ee/country/sr/" title="NCSI: score 21,67, plaats 135; GCI-tier T4. 0% op beleid, opleiding, R&amp;D, vitale infrastructuur, persoonsgegevens en crisisbeheer.">ncsi.ega.ee</a><sup><a href="https://web.archive.org/web/20261116140423/https://ncsi.ega.ee/country/sr/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></td>
 </tr>
 <tr class="odd">
 <td>Opleiding in cybersecurity (NCSI)</td>
 <td><strong>0%</strong></td>
-<td><a href="https://ncsi.ega.ee/country/sr/">NCSI</a> · <a href="kopie/ncsi-suriname.pdf">kopie</a></td>
+<td><span class="bronref">(<a href="https://ncsi.ega.ee/country/sr/" title="NCSI: score 21,67, plaats 135; GCI-tier T4. 0% op beleid, opleiding, R&amp;D, vitale infrastructuur, persoonsgegevens en crisisbeheer.">ncsi.ega.ee</a><sup><a href="https://web.archive.org/web/20261116140423/https://ncsi.ega.ee/country/sr/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></td>
 </tr>
 <tr class="even">
 <td>Bescherming vitale infrastructuur (NCSI)</td>
 <td><strong>0%</strong></td>
-<td><a href="https://ncsi.ega.ee/country/sr/">NCSI</a> · <a href="kopie/ncsi-suriname.pdf">kopie</a></td>
+<td><span class="bronref">(<a href="https://ncsi.ega.ee/country/sr/" title="NCSI: score 21,67, plaats 135; GCI-tier T4. 0% op beleid, opleiding, R&amp;D, vitale infrastructuur, persoonsgegevens en crisisbeheer.">ncsi.ega.ee</a><sup><a href="https://web.archive.org/web/20261116140423/https://ncsi.ega.ee/country/sr/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></td>
 </tr>
 <tr class="odd">
 <td>Nationale cybercrime-strategie</td>
 <td>ontbreekt</td>
-<td><a href="https://www.coe.int/en/web/octopus/-/suriname">Raad van Europa</a> · <a href="kopie/coe-octopus-suriname.pdf">kopie</a></td>
+<td><span class="bronref">(<a href="https://www.coe.int/en/web/octopus/-/suriname" title="Geen nationale cybercrime-strategie; Wetboek van Strafrecht 2015 grotendeels in lijn met Boedapest-verdrag.">coe.int</a><sup><a href="https://web.archive.org/web/20261116141313/https://www.coe.int/en/web/octopus/-/suriname" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></td>
 </tr>
 <tr class="even">
 <td>Privacywet</td>
 <td>nog een ontwerp</td>
-<td><a href="https://www.dna.sr/media/2w5lbamt/wet_bescherming_privacy_en_persoonsgegevens.pdf">DNA</a> · <a href="kopie/dna-ontwerp-privacywet.pdf">kopie</a></td>
+<td><span class="bronref">(<a href="https://www.dna.sr/media/2w5lbamt/wet_bescherming_privacy_en_persoonsgegevens.pdf" title="Wet Bescherming Privacy en Persoonsgegevens ligt als ontwerp bij DNA, met privacy by design en by default.">dna.sr</a><sup><a href="https://web.archive.org/web/20261116141443/https://www.dna.sr/media/2w5lbamt/wet_bescherming_privacy_en_persoonsgegevens.pdf" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></td>
 </tr>
 <tr class="odd">
 <td>VS-overheid (OSAC)</td>
 <td>kwetsbaar voor banking-trojans, malware, ransomware</td>
-<td><a href="https://www.osac.gov/Content/Report/cff1d409-78fb-46af-bd30-2017e0e628f5">OSAC</a> · <a href="kopie/osac-suriname-2025.pdf">kopie</a></td>
+<td><span class="bronref">(<a href="https://www.osac.gov/Content/Report/cff1d409-78fb-46af-bd30-2017e0e628f5" title="Suriname kwetsbaar voor internationale cybercriminaliteit: banking-trojans, malware, ransomware.">osac.gov</a><sup><a href="https://web.archive.org/web/20250821050229/https://www.osac.gov/Content/Report/cff1d409-78fb-46af-bd30-2017e0e628f5" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="aanvallen-zijn-er-maar-je-ziet-de-meeste-niet" class="slide level2">
-<h2>Aanvallen zijn er, maar je ziet de meeste niet</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<p><span class="groot">121</span></p>
-<p>unieke ransomware-aanvallen in het Koninkrijk in 2024 <span class="bronref">(<a href="https://www.curacaochronicle.com/post/local/ransomware-attacks-skyrocket-over-120-incidents-in-the-kingdom-caribbean-businesses-warned-to-prepare" title="Minstens 121 unieke ransomware-aanvallen in het Koninkrijk in 2024 (Cybersecuritybeeld Nederland 2025).">curacaochronicle.com</a><sup><a href="kopie/curacao-121-ransomware.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></p>
-</div><div class="column" style="width:50%;">
-<p><span class="groot">19%</span></p>
-<p>van de ransomware-aanvallen wordt openbaar gemeld <span class="bronref">(<a href="https://www.curacaochronicle.com/post/local/only-19-of-ransomware-attacks-are-publicly-reported-expert-warns" title="Slechts 19% van de ransomware-aanvallen wordt openbaar gemeld.">curacaochronicle.com</a><sup><a href="kopie/curacao-19-procent-gemeld.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></p>
-</div></div>
-<p>In Suriname worden incidenten “niet altijd openbaar gemaakt” <span class="bronref">(<a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/94075" title="Europese cybereisen (NIS2) raken Surinaamse leveranciers van Nederlandse klanten; incidenten worden niet altijd openbaar.">starnieuws.com</a><sup><a href="kopie/starnieuws-eu-cyberwet.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>. Bekend: overheidsnetwerk (2024), media-accounts gekaapt (2024), ransomware bij meerdere organisaties (2020) en het AZP <span class="bronref">(<a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack" title="Overheidsnetwerk onder malware-/DDoS-aanval; DNV-CSIRT activeert protocollen met Datasur, Telesur, e-GOV en TAS.">keynews.sr</a><sup><a href="kopie/keynews-overheidsnetwerk-aanval.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://www.surinametimes.com/cyber-attack-on-governments-network/" title="DDoS-aanval op overheidsnetwerk; e-GOV-website offline; status geel.">surinametimes.com</a><sup><a href="kopie/surinametimes-aanval-overheid.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://www.waterkant.net/suriname/2020/05/15/diverse-organisaties-in-suriname-slachtoffer-van-ransomware/" title="Diverse organisaties in Suriname slachtoffer van ransomware.">waterkant.net</a><sup><a href="kopie/waterkant-ransomware-2020.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="AZP getroffen door ransomware; slachtoffers moeten terugvallen op dure buitenlandse expertise.">ict-as.sr</a><sup><a href="kopie/ictas-ransomware.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://latamjournalismreview.org/news/suriname-media-owners-complain-of-organized-cyber-attacks/" title="Surinaamse media melden georganiseerde overname van sociale-media- en e-mailaccounts.">latamjournalismreview.org</a><sup><a href="kopie/latam-media-aanvallen.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>.</p>
-<p><strong>Er is geen openbare telling voor Suriname.</strong> Dat cijfer moeten we zelf ophalen bij DNV-CSIRT, banken en de ICT Associatie.</p>
-</section>
-<section id="wat-staat-er-in-suriname-op-het-spel" class="slide level2 drie">
-<h2>Wat staat er in Suriname op het spel?</h2>
+<section id="te-weinig-eigen-kennis-terwijl-geld-snel-digitaal-gaat" class="slide level2">
+<h2>Te weinig eigen kennis, terwijl geld snel digitaal gaat</h2>
 <div class="columns">
 <div class="column" style="width:33%;">
-<p><span class="groot">3,4 → 9,7 mln</span></p>
-<p>pinbetalingen bij de DSB, 2021 → 2025; van SRD 2 naar 11,5 miljard <span class="bronref">(<a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92679" title="DSB: pintransacties van 3,4 mln (2021, SRD 2 mld) naar 9,7 mln (2025, SRD 11,5 mld); online transacties van 9 mln (2022) naar ruim 17 mln (2025).">starnieuws.com</a><sup><a href="kopie/starnieuws-dsb-digitaal.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></p>
+<p><span class="groot">0%</span></p>
+<p>score voor opleiding in cybersecurity in de National Cyber Security Index <span class="bronref">(<a href="https://ncsi.ega.ee/country/sr/" title="NCSI: score 21,67, plaats 135; GCI-tier T4. 0% op beleid, opleiding, R&amp;D, vitale infrastructuur, persoonsgegevens en crisisbeheer.">ncsi.ega.ee</a><sup><a href="https://web.archive.org/web/20261116140423/https://ncsi.ega.ee/country/sr/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></p>
 </div><div class="column" style="width:33%;">
-<p><span class="groot">9 → 17 mln</span></p>
-<p>online transacties bij de DSB, 2022 → 2025 <span class="bronref">(<a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92679" title="DSB: pintransacties van 3,4 mln (2021, SRD 2 mld) naar 9,7 mln (2025, SRD 11,5 mld); online transacties van 9 mln (2022) naar ruim 17 mln (2025).">starnieuws.com</a><sup><a href="kopie/starnieuws-dsb-digitaal.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></p>
+<p><span class="groot">3</span></p>
+<p>ambtenaren laat de overheid opleiden tot analist voor haar eigen beveiligingsteam <span class="bronref">(<a href="https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf" title="e-Government (Kabinet van de President) werft drie ambtenaren die worden opgeleid tot SOC Level 1-analist: de overheid bouwt een eigen SOC.">gov.sr</a><sup><a href="https://web.archive.org/web/20261116143657/https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></p>
 </div><div class="column" style="width:33%;">
-<p><span class="groot">USD 7.099 → 18.748</span></p>
-<p>bbp per inwoner, 2025 → 2029 (IMF-raming, door de olie) <span class="bronref">(<a href="https://www.lloydsbanktrade.com/en/market-potential/suriname/economy" title="Bbp per inwoner (IMF World Economic Outlook-raming): USD 7.099 in 2025, USD 18.748 in 2029.">lloydsbanktrade.com</a><sup><a href="kopie/lloyds-suriname-economie.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></p>
+<p><span class="groot">7%</span></p>
+<p>van het personeel van Staatsolie heeft een bachelor of hoger; de directeur noemt een tekort aan geschoold personeel <span class="bronref">(<a href="https://oilnow.gy/news/foreign-labour-may-be-needed-to-fill-skills-gap-for-surinames-oil-future-staatsolie-chief" title="Staatsolie-directeur: slechts 7% van het eigen personeel heeft een bachelor of hoger; tekort aan geschoold personeel.">oilnow.gy</a><sup><a href="https://web.archive.org/web/20261120134937/https://oilnow.gy/news/foreign-labour-may-be-needed-to-fill-skills-gap-for-surinames-oil-future-staatsolie-chief" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></p>
 </div></div>
-<p>Eind 2026 gaan betalingen tussen alle banken 24 uur per dag, 7 dagen per week <span class="bronref">(<a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92325" title="Overmakingen tussen alle banken binnen vijftien minuten, 24 uur per dag en zeven dagen per week; doel eind 2026.">starnieuws.com</a><sup><a href="kopie/starnieuws-sneps-247.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>. Meer geld gaat digitaal, en een aanval raakt meer.</p>
-<p><span class="klein">Ter vergelijking: een datalek kost een bedrijf in Latijns-Amerika gemiddeld USD 2,51 mln <span class="bronref">(<a href="https://www.computerweekly.com/es/noticias/366633372/Uso-de-IA-y-automatizacion-reduce-el-costo-de-brechas-de-datos-en-LATAM" title="IBM/Ponemon 2025: een datalek kost een organisatie in Latijns-Amerika gemiddeld USD 2,51 miljoen.">computerweekly.com</a><sup><a href="kopie/ibm-breach-latam-2025.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, wereldwijd USD 4,44 mln <span class="bronref">(<a href="https://www.bankinfosecurity.com/study-sees-average-data-breach-cost-fall-to-44-million-a-29088" title="IBM 2025: wereldwijd gemiddelde kosten van een datalek USD 4,44 miljoen.">bankinfosecurity.com</a><sup><a href="kopie/ibm-breach-global-2025.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>. Een jaar bewaking met <em>Wacht Basis</em> kost circa USD 10.800.</span></p>
+<p>De overheid wil zelf ICT-personeel bijscholen in cybersecurity (Nationale Digitale Strategie 2023–2030) <span class="bronref">(<a href="https://gov.sr/wp-content/uploads/2023/09/Suriname-National-Digital-Strategy-2023-2030.pdf" title="Nationale Digitale Strategie 2023–2030: bijscholing van ICT-personeel in cybersecurity, een nationaal CSIRT en een cybersecurity-skillsframework (doel 2025).">gov.sr</a><sup><a href="https://web.archive.org/web/20261118212930/https://gov.sr/wp-content/uploads/2023/09/Suriname-National-Digital-Strategy-2023-2030.pdf" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>. Tegelijk gaat geld snel digitaal: bij de DSB groeit het aantal pinbetalingen van 3,4 miljoen (2021) naar 9,7 miljoen (2025) <span class="bronref">(<a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92679" title="DSB: pintransacties van 3,4 mln (2021, SRD 2 mld) naar 9,7 mln (2025, SRD 11,5 mld); online transacties van 9 mln (2022) naar ruim 17 mln (2025).">starnieuws.com</a><sup><a href="https://web.archive.org/web/20261118212128/https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92679" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>, en eind 2026 gaan betalingen tussen alle banken 24 uur per dag <span class="bronref">(<a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92325" title="Overmakingen tussen alle banken binnen vijftien minuten, 24 uur per dag en zeven dagen per week; doel eind 2026.">starnieuws.com</a><sup><a href="https://web.archive.org/web/20261118212252/https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92325" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>.</p>
+<div class="anker">
+<p>Het betalen wordt digitaal. De kennis om het te beschermen groeit niet even snel mee.</p>
+</div>
+</section></section>
+<section>
+<section id="onze-route" class="title-slide slide level1 center">
+<h1>Onze route</h1>
+
 </section>
-<section id="waarom-nu" class="slide level2">
-<h2>Waarom nu</h2>
+<section id="waarom-we-niet-met-een-soc-beginnen" class="slide level2 drie">
+<h2>Waarom we niet met een SOC beginnen</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<p><span class="groot">circa 5</span></p>
+<p>organisaties in Suriname kunnen de volle prijs van een SOC betalen (inschatting op basis van jaarcijfers) <span class="bronref">(<a href="https://www.finabanknv.com/media/212225/jaarverslag_fb_2024_1906.pdf" title="Finabank had op 31 dec 2024 een balanstotaal van SRD 20,6 miljard (circa USD 551 mln bij 37,4 SRD/USD [F25]).">finabanknv.com</a><sup><a href="https://web.archive.org/web/20260718202847/https://www.finabanknv.com/media/212225/jaarverslag_fb_2024_1906.pdf" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>, <a href="https://dgxyn191jteyc.cloudfront.net/assets/persbericht-250522-dsb-keert-srd-200-miljoen-dividend-uit-na-winst-van-srd-698-miljoen_final-250522.pdf" title="DSB boekte over 2023 een nettowinst van SRD 697,8 mln, waarvan SRD 457 mln vrijval van kredietvoorzieningen (kernwinst dus veel lager).">dgxyn191jteyc.cloudfront.net</a><sup><a href="https://web.archive.org/web/20261120135105/https://dgxyn191jteyc.cloudfront.net/assets/persbericht-250522-dsb-keert-srd-200-miljoen-dividend-uit-na-winst-van-srd-698-miljoen_final-250522.pdf" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>, <a href="https://assuria.sr/media/1ralh3o1/assuria-annual-report-2025.pdf" title="Assuria-groep: nettowinst 2025 USD 36.469.428 (na belasting, aandeelhouders Assuria N.V.).">assuria.sr</a><sup><a href="https://web.archive.org/web/20261120135118/https://assuria.sr/media/1ralh3o1/assuria-annual-report-2025.pdf" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>, <a href="https://sustainability.staatsolie.com/en/news/staatsolie-2025-financial-statements-approved-strong-results-and-us-400-million-contribution-to-the-state-treasury/" title="Staatsolie (met SPCS en GOw2): omzet 2025 USD 832 mln.">sustainability.staatsolie.com</a><sup><a href="https://web.archive.org/web/20261120140817/https://sustainability.staatsolie.com/en/news/staatsolie-2025-financial-statements-approved-strong-results-and-us-400-million-contribution-to-the-state-treasury/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span></p>
+</div><div class="column" style="width:33%;">
+<p><span class="groot">19 tot 21</span></p>
+<p>klanten heeft een SOC nodig om uit de kosten te komen (werkdagen tot 24/7, model)</p>
+</div><div class="column" style="width:33%;">
+<p><span class="groot">geen</span></p>
+<p>variant van een losstaand SOC haalt in het model de lat (SOC eerst, 8x5 of 24/7, via een partner)</p>
+</div></div>
+<ul>
+<li><strong>SOC via een Nederlandse partner:</strong> haalt de lat bij geen enkel salaris (s_max: geen). Er is geen koper gevonden, alleen promotiemateriaal <span class="bronref">(<a href="https://25.dev.webberz.com/wp-content/uploads/2026/02/Business-Process-Outsourcing-Pitch-Deck-V3-1.pdf" title="SITA-pitchdeck (promotiemateriaal, ontwikkelomgeving-URL) positioneert Suriname als Nederlandstalige outsourcinghub met directe vluchten naar Amsterdam: argument voor een nearshore-kanaal, maar geen bewijs van vraag bij Nederlandse MSSP's. (Bron: SITA-promotiedeck op een ontwikkelserver van de webbouwer, niet op sita.sr; zwak bewijs.)">25.dev.webberz.com</a><sup><a href="https://web.archive.org/web/20261118215700/https://25.dev.webberz.com/wp-content/uploads/2026/02/Business-Process-Outsourcing-Pitch-Deck-V3-1.pdf" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>.</li>
+<li><strong>SOC als laatste trede van de ladder:</strong> start maar in 7% van de berekeningen. Als hij start, eindigt de kas in elke berekening lager dan zonder SOC (mediaan circa USD 171.000 lager).</li>
+</ul>
+<div class="anker">
+<p>Een SOC (dag-en-nachtbewaking) was ons eerste plan. Nu niet; mogelijk later, alleen na een nieuwe doorrekening met een bindend contract.</p>
+</div>
+</section>
+<section id="de-route-zes-deuren-één-voor-één" class="slide level2 kompas-dia">
+<h2>De route: zes deuren, één voor één</h2>
+<div id="cell-kompas" class="cell" data-execution_count="2">
+<div id="kompas" class="cell-output cell-output-display cell-output-markdown" data-execution_count="2">
+<div class="kompas-raster"><div class="kompas-beeld"><svg class="kompas-svg" viewbox="0 0 240 240" role="img" aria-labelledby="kompas-titel"><title id="kompas-titel">Kompas met zes deuren op de rand. De naald wijst naar deur 1. Deur 6, het SOC, zit op slot.</title><circle cx="120" cy="120" r="116" class="k-schijf"></circle><circle cx="120" cy="120" r="108" class="k-ring"></circle><circle cx="120" cy="120" r="92" class="k-ring zacht"></circle><line x1="120.0" y1="28.0" x2="120.0" y2="36.0" class="k-streep lang"></line><line x1="128.0" y1="28.4" x2="127.7" y2="32.3" class="k-streep"></line><line x1="136.0" y1="29.4" x2="135.3" y2="33.3" class="k-streep"></line><line x1="143.8" y1="31.1" x2="142.8" y2="35.0" class="k-streep"></line><line x1="151.5" y1="33.5" x2="150.1" y2="37.3" class="k-streep"></line><line x1="158.9" y1="36.6" x2="157.2" y2="40.2" class="k-streep"></line><line x1="166.0" y1="40.3" x2="164.0" y2="43.8" class="k-streep"></line><line x1="172.8" y1="44.6" x2="170.5" y2="47.9" class="k-streep"></line><line x1="179.1" y1="49.5" x2="176.6" y2="52.6" class="k-streep"></line><line x1="185.1" y1="54.9" x2="179.4" y2="60.6" class="k-streep lang"></line><line x1="190.5" y1="60.9" x2="187.4" y2="63.4" class="k-streep"></line><line x1="195.4" y1="67.2" x2="192.1" y2="69.5" class="k-streep"></line><line x1="199.7" y1="74.0" x2="196.2" y2="76.0" class="k-streep"></line><line x1="203.4" y1="81.1" x2="199.8" y2="82.8" class="k-streep"></line><line x1="206.5" y1="88.5" x2="202.7" y2="89.9" class="k-streep"></line><line x1="208.9" y1="96.2" x2="205.0" y2="97.2" class="k-streep"></line><line x1="210.6" y1="104.0" x2="206.7" y2="104.7" class="k-streep"></line><line x1="211.6" y1="112.0" x2="207.7" y2="112.3" class="k-streep"></line><line x1="212.0" y1="120.0" x2="204.0" y2="120.0" class="k-streep lang"></line><line x1="211.6" y1="128.0" x2="207.7" y2="127.7" class="k-streep"></line><line x1="210.6" y1="136.0" x2="206.7" y2="135.3" class="k-streep"></line><line x1="208.9" y1="143.8" x2="205.0" y2="142.8" class="k-streep"></line><line x1="206.5" y1="151.5" x2="202.7" y2="150.1" class="k-streep"></line><line x1="203.4" y1="158.9" x2="199.8" y2="157.2" class="k-streep"></line><line x1="199.7" y1="166.0" x2="196.2" y2="164.0" class="k-streep"></line><line x1="195.4" y1="172.8" x2="192.1" y2="170.5" class="k-streep"></line><line x1="190.5" y1="179.1" x2="187.4" y2="176.6" class="k-streep"></line><line x1="185.1" y1="185.1" x2="179.4" y2="179.4" class="k-streep lang"></line><line x1="179.1" y1="190.5" x2="176.6" y2="187.4" class="k-streep"></line><line x1="172.8" y1="195.4" x2="170.5" y2="192.1" class="k-streep"></line><line x1="166.0" y1="199.7" x2="164.0" y2="196.2" class="k-streep"></line><line x1="158.9" y1="203.4" x2="157.2" y2="199.8" class="k-streep"></line><line x1="151.5" y1="206.5" x2="150.1" y2="202.7" class="k-streep"></line><line x1="143.8" y1="208.9" x2="142.8" y2="205.0" class="k-streep"></line><line x1="136.0" y1="210.6" x2="135.3" y2="206.7" class="k-streep"></line><line x1="128.0" y1="211.6" x2="127.7" y2="207.7" class="k-streep"></line><line x1="120.0" y1="212.0" x2="120.0" y2="204.0" class="k-streep lang"></line><line x1="112.0" y1="211.6" x2="112.3" y2="207.7" class="k-streep"></line><line x1="104.0" y1="210.6" x2="104.7" y2="206.7" class="k-streep"></line><line x1="96.2" y1="208.9" x2="97.2" y2="205.0" class="k-streep"></line><line x1="88.5" y1="206.5" x2="89.9" y2="202.7" class="k-streep"></line><line x1="81.1" y1="203.4" x2="82.8" y2="199.8" class="k-streep"></line><line x1="74.0" y1="199.7" x2="76.0" y2="196.2" class="k-streep"></line><line x1="67.2" y1="195.4" x2="69.5" y2="192.1" class="k-streep"></line><line x1="60.9" y1="190.5" x2="63.4" y2="187.4" class="k-streep"></line><line x1="54.9" y1="185.1" x2="60.6" y2="179.4" class="k-streep lang"></line><line x1="49.5" y1="179.1" x2="52.6" y2="176.6" class="k-streep"></line><line x1="44.6" y1="172.8" x2="47.9" y2="170.5" class="k-streep"></line><line x1="40.3" y1="166.0" x2="43.8" y2="164.0" class="k-streep"></line><line x1="36.6" y1="158.9" x2="40.2" y2="157.2" class="k-streep"></line><line x1="33.5" y1="151.5" x2="37.3" y2="150.1" class="k-streep"></line><line x1="31.1" y1="143.8" x2="35.0" y2="142.8" class="k-streep"></line><line x1="29.4" y1="136.0" x2="33.3" y2="135.3" class="k-streep"></line><line x1="28.4" y1="128.0" x2="32.3" y2="127.7" class="k-streep"></line><line x1="28.0" y1="120.0" x2="36.0" y2="120.0" class="k-streep lang"></line><line x1="28.4" y1="112.0" x2="32.3" y2="112.3" class="k-streep"></line><line x1="29.4" y1="104.0" x2="33.3" y2="104.7" class="k-streep"></line><line x1="31.1" y1="96.2" x2="35.0" y2="97.2" class="k-streep"></line><line x1="33.5" y1="88.5" x2="37.3" y2="89.9" class="k-streep"></line><line x1="36.6" y1="81.1" x2="40.2" y2="82.8" class="k-streep"></line><line x1="40.3" y1="74.0" x2="43.8" y2="76.0" class="k-streep"></line><line x1="44.6" y1="67.2" x2="47.9" y2="69.5" class="k-streep"></line><line x1="49.5" y1="60.9" x2="52.6" y2="63.4" class="k-streep"></line><line x1="54.9" y1="54.9" x2="60.6" y2="60.6" class="k-streep lang"></line><line x1="60.9" y1="49.5" x2="63.4" y2="52.6" class="k-streep"></line><line x1="67.2" y1="44.6" x2="69.5" y2="47.9" class="k-streep"></line><line x1="74.0" y1="40.3" x2="76.0" y2="43.8" class="k-streep"></line><line x1="81.1" y1="36.6" x2="82.8" y2="40.2" class="k-streep"></line><line x1="88.5" y1="33.5" x2="89.9" y2="37.3" class="k-streep"></line><line x1="96.2" y1="31.1" x2="97.2" y2="35.0" class="k-streep"></line><line x1="104.0" y1="29.4" x2="104.7" y2="33.3" class="k-streep"></line><line x1="112.0" y1="28.4" x2="112.3" y2="32.3" class="k-streep"></line><path d="M120 120L120.0 58.0L110.8 110.8Z" class="k-blad licht"></path><path d="M120 120L120.0 58.0L129.2 110.8Z" class="k-blad donker"></path><path d="M120 120L148.3 91.7L120.0 107.0Z" class="k-blad licht"></path><path d="M120 120L148.3 91.7L133.0 120.0Z" class="k-blad donker"></path><path d="M120 120L182.0 120.0L129.2 110.8Z" class="k-blad licht"></path><path d="M120 120L182.0 120.0L129.2 129.2Z" class="k-blad donker"></path><path d="M120 120L148.3 148.3L133.0 120.0Z" class="k-blad licht"></path><path d="M120 120L148.3 148.3L120.0 133.0Z" class="k-blad donker"></path><path d="M120 120L120.0 182.0L129.2 129.2Z" class="k-blad licht"></path><path d="M120 120L120.0 182.0L110.8 129.2Z" class="k-blad donker"></path><path d="M120 120L91.7 148.3L120.0 133.0Z" class="k-blad licht"></path><path d="M120 120L91.7 148.3L107.0 120.0Z" class="k-blad donker"></path><path d="M120 120L58.0 120.0L110.8 129.2Z" class="k-blad licht"></path><path d="M120 120L58.0 120.0L110.8 110.8Z" class="k-blad donker"></path><path d="M120 120L91.7 91.7L107.0 120.0Z" class="k-blad licht"></path><path d="M120 120L91.7 91.7L120.0 107.0Z" class="k-blad donker"></path><text x="120.0" y="51.0" class="k-letter">N</text><text x="193.0" y="124.0" class="k-letter">O</text><text x="120.0" y="197.0" class="k-letter">Z</text><text x="47.0" y="124.0" class="k-letter">W</text><g class="fragment" data-fragment-index="1"><g class="k-punt"><circle cx="23.4" cy="94.1" r="10.5"></circle><text x="23.4" y="98.1">1</text></g></g><g class="fragment" data-fragment-index="2"><path d="M23.4 94.1A100 100 0 0 1 49.3 49.3" class="k-route"></path><g class="k-punt"><circle cx="49.3" cy="49.3" r="10.5"></circle><text x="49.3" y="53.3">2</text></g></g><g class="fragment" data-fragment-index="3"><path d="M49.3 49.3A100 100 0 0 1 94.1 23.4" class="k-route"></path><g class="k-punt"><circle cx="94.1" cy="23.4" r="10.5"></circle><text x="94.1" y="27.4">3</text></g></g><g class="fragment" data-fragment-index="4"><path d="M94.1 23.4A100 100 0 0 1 145.9 23.4" class="k-route"></path><g class="k-punt"><circle cx="145.9" cy="23.4" r="10.5"></circle><text x="145.9" y="27.4">4</text></g></g><g class="fragment" data-fragment-index="5"><path d="M145.9 23.4A100 100 0 0 1 190.7 49.3" class="k-route"></path><g class="k-punt"><circle cx="190.7" cy="49.3" r="10.5"></circle><text x="190.7" y="53.3">5</text></g></g><g class="fragment" data-fragment-index="6"><path d="M190.7 49.3A100 100 0 0 1 216.6 94.1" class="k-route dicht"></path><g class="k-punt slot"><circle cx="216.6" cy="94.1" r="10.5"></circle><g transform="translate(216.6 94.1)"><path d="M-3.2 -1.2v-2a3.2 3.2 0 0 1 6.4 0v2" fill="none" stroke="currentColor" stroke-width="1.6"></path><rect x="-4.6" y="-1.4" width="9.2" height="7" rx="1.4" fill="currentColor"></rect></g></g></g><g transform="rotate(-75 120 120)"><path d="M120 46L128 120H112Z" class="n-noord"></path><path d="M120 46L120 120H112Z" class="n-noord schaduw"></path><path d="M120 194L128 120H112Z" class="n-zuid"></path><path d="M120 194L120 120H112Z" class="n-zuid schaduw"></path></g><circle cx="120" cy="120" r="10" class="k-as"></circle><path transform="translate(112.6 112.4) scale(.62)" class="k-ster" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"></path></svg><p class="naald-uitleg">De naald staat op deur 1: daar beginnen we.</p></div><ol class="deuren"><li class="deur fragment" data-fragment-index="1"><span class="nr" aria-hidden="true">1</span><div><strong>Voorverkoop avondtraject</strong><span>Nederlandstalig, tien weken. Minstens 8 betaalde zetels met aanbetaling, circa EUR 2.400 per zetel. Minder is stop.</span></div></li><li class="deur fragment" data-fragment-index="2"><span class="nr" aria-hidden="true">2</span><div><strong>Gesprekken met banken en werkgevers</strong><span>Vijf gesprekken in Suriname over wat zij nodig hebben, en één vraag aan een fiscalist.</span></div></li><li class="deur fragment" data-fragment-index="3"><span class="nr" aria-hidden="true">3</span><div><strong>Besloten cohorten in NL en SR</strong><span>Werkgevers dragen deelnemers voor en betalen vooruit.</span></div></li><li class="deur fragment" data-fragment-index="4"><span class="nr" aria-hidden="true">4</span><div><strong>Mkb-pakket en Student aan huis</strong><span>Een beveiligingspakket voor kleine bedrijven, alleen bij vraag. En een kleine proef met studenten die IT-hulp geven.</span></div></li><li class="deur fragment" data-fragment-index="5"><span class="nr" aria-hidden="true">5</span><div><strong>De Academy gaat open</strong><span>Open inschrijving pas na een goed eerste cohort.</span></div></li><li class="deur fragment op-slot" data-fragment-index="6"><span class="nr slot" aria-hidden="true"><svg viewbox="-8 -8 16 16" width="18" height="18"><path d="M-3.2 -1.2v-2a3.2 3.2 0 0 1 6.4 0v2" fill="none" stroke="#B40A2D" stroke-width="1.6"></path><rect x="-4.6" y="-1.4" width="9.2" height="7" rx="1.4" fill="#B40A2D"></rect></svg></span><div><strong>SOC: op slot</strong><span>Mogelijk later, alleen na een nieuwe doorrekening met een bindend contract. Geen belofte.</span></div></li></ol></div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="wat-de-cijfers-zeggen" class="title-slide slide level1 center">
+<h1>Wat de cijfers zeggen</h1>
+
+</section>
+<section id="vijf-routes-dezelfde-berekening" class="slide level2">
+<h2>Vijf routes, dezelfde berekening</h2>
+<div id="cell-routes" class="cell" data-execution_count="3">
+<div id="routes" class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
 <table class="caption-top">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Ontwikkeling</th>
-<th>Gevolg voor de vraag</th>
-<th>Bewijs</th>
+<th>Route</th>
+<th style="text-align: right;">Kans op positieve kas, met / zonder prijsindex</th>
+<th style="text-align: right;">Hoogste draagbare salaris, met / zonder prijsindex</th>
+<th>Eigen SOC</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>USD 10,5 mld olie-investering, eerste olie medio 2028</td>
-<td>internationale opdrachtgevers eisen beveiliging van leveranciers</td>
-<td><span class="bronref">(<a href="https://corporate.totalenergies.no/news-overview/suriname-totalenergies-announces-final-investment-decision-granmorgu-development-block" title="GranMorgu (Blok 58): investering circa USD 10,5 mld, FPSO 220.000 vaten per dag, eerste olie 2028.">corporate.totalenergies.no</a><sup><a href="kopie/totalenergies-granmorgu-fid.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://www.oedigital.com/news/543114-totalenergies-granmorgu-project-on-track-for-mid-2028-first-oil" title="Staatsolie: GranMorgu op schema voor eerste olie medio 2028.">oedigital.com</a><sup><a href="kopie/oedigital-granmorgu-2028.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
+<td>1. Academy alleen in Suriname</td>
+<td style="text-align: right;">12% / 2%</td>
+<td style="text-align: right;">USD 300 / USD 0</td>
+<td>nee</td>
 </tr>
 <tr class="even">
-<td>Nederlandse Cyberbeveiligingswet sinds 15 aug 2026</td>
-<td>Surinaamse leveranciers van Nederlandse klanten krijgen eisen</td>
-<td><span class="bronref">(<a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht" title="De Cyberbeveiligingswet (Nederlandse NIS2) is per 15 augustus 2026 van kracht.">rijksoverheid.nl</a><sup><a href="kopie/rijksoverheid-cbw-van-kracht.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/94075" title="Europese cybereisen (NIS2) raken Surinaamse leveranciers van Nederlandse klanten; incidenten worden niet altijd openbaar.">starnieuws.com</a><sup><a href="kopie/starnieuws-eu-cyberwet.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
+<td>2. Nederland eerst (cohorten NL en SR)</td>
+<td style="text-align: right;">80% / 66%</td>
+<td style="text-align: right;">USD 1.250 / USD 1.000</td>
+<td>nee</td>
 </tr>
 <tr class="odd">
-<td>Finabank als eerste Surinaamse bank ISO 27001</td>
-<td>banken beginnen te professionaliseren</td>
-<td><span class="bronref">(<a href="https://www.finabanknv.com/media/197480/Persbericht_ISO_Certificering.pdf" title="Finabank is als eerste Surinaamse bank ISO/IEC 27001:2022-gecertificeerd.">finabanknv.com</a><sup><a href="kopie/finabank-iso27001.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
+<td>4. SOC via een Nederlandse partner</td>
+<td style="text-align: right;">32% / 23%</td>
+<td style="text-align: right;">geen / geen</td>
+<td>ja, vanaf circa 2028</td>
 </tr>
 <tr class="even">
-<td>Overheid laat ambtenaren opleiden tot SOC-analist</td>
-<td>vraag naar opleiding is er al</td>
-<td><span class="bronref">(<a href="https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf" title="e-Government (Kabinet van de President) werft drie ambtenaren die worden opgeleid tot SOC Level 1-analist: de overheid bouwt een eigen SOC.">gov.sr</a><sup><a href="kopie/gov-soc-analisten-vacature.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
+<td>3b. Marktladder met SOC als laatste trede</td>
+<td style="text-align: right;">85% / 73%</td>
+<td style="text-align: right;">USD 1.300 / USD 1.100</td>
+<td>start maar in 7%; de score komt uit de berekeningen zonder SOC</td>
 </tr>
 <tr class="odd">
-<td>Groei rond 4% tot 2028, daarna circa 30%</td>
-<td>krappe start, daarna snelle groei</td>
-<td><span class="bronref">(<a href="https://www.imf.org/en/news/articles/2026/01/28/pr-26025-suriname-imf-executive-board-concludes-2025-article-iv-consultation" title="Groei vertraagt door minder goudproductie; rond 4% tot 2028, daarna circa 30% door offshore-olie. Schuld circa 106% bbp.">imf.org</a><sup><a href="kopie/imf-pr-26-025.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
+<td><strong>3a. Marktladder zonder SOC: onze route</strong></td>
+<td style="text-align: right;">86% / 74%</td>
+<td style="text-align: right;">USD 1.400 / USD 1.150</td>
+<td>nee</td>
 </tr>
 </tbody>
 </table>
-</section></section>
-<section>
-<section id="de-oplossing" class="title-slide slide level1 center">
-<h1>De oplossing</h1>
-
+</div>
+</div>
+<p><span class="bron">Kans: positieve kas na vijf jaar bij USD 750 per oprichter per maand, scenario B (verwachte olieboom), 2.000 berekeningen. Draagbaar salaris (s_max): kans op positieve kas minstens 50% en kans op verlies boven USD 150.000 hooguit 5%. Prijsindex = aanname zonder bron; lees beide kolommen. Bron: haalbaarheidsstudie, hoofdstuk 7.</span></p>
 </section>
-<section id="een-soc-in-paramaribo-met-een-eigen-opleiding" class="slide level2">
-<h2>Een SOC in Paramaribo, met een eigen opleiding</h2>
+<section id="route-3a-wat-het-model-zegt" class="slide level2 drie">
+<h2>Route 3a: wat het model zegt</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="soc-wij-houden-de-wacht">SOC: wij houden de wacht</h3>
+<div class="column" style="width:33%;">
+<p><span class="groot">USD 1.400</span></p>
+<p>hoogste salaris per oprichter per maand dat route 3a draagt; zonder prijsindex USD 1.150</p>
+</div><div class="column" style="width:33%;">
+<p><span class="groot">86%</span></p>
+<p>kans op een positieve kas na vijf jaar bij USD 750 per oprichter; zonder prijsindex 74%</p>
+</div><div class="column" style="width:33%;">
+<p><span class="groot">12%</span></p>
+<p>dezelfde kans voor de Academy alleen in Suriname; zonder prijsindex 2%</p>
+</div></div>
+<div class="letop">
+<p><strong>Onbewezen.</strong> Dit rust op een Nederlandse prijs (circa EUR 2.400 per zetel) en een vraag die niemand heeft toegezegd, en op een mkb-pakketprijs zonder bewijs. Alles hierboven is een aanname tot de voorverkoop iets bewijst. Eén cohort van 8 zetels is nodig, maar niet genoeg: de route toont dan nog circa USD 114.000 verlies.</p>
+</div>
+<div class="letop rood">
+<p><strong>Gebruikelijk loon.</strong> In een Nederlandse BV eist de Belastingdienst een minimumloon voor de directeur-grootaandeelhouder <span class="bronref">(<a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang" title="Gebruikelijk loon voor een aanmerkelijkbelanghouder: minimaal het hoogste van drie bedragen, waaronder EUR 58.000 in 2026.">belastingdienst.nl</a><sup><a href="https://web.archive.org/web/20260801030756/https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>. Naar rato (16 uur per week samen, aanname) kost dat circa USD 34.426 per jaar. De Nederlandse Academy brengt dan USD −4.973 per jaar op. Tot een fiscalist een lager loon bevestigt, is de Nederlandse route <strong>niet betaalbaar</strong>.</p>
+</div>
+</section>
+<section id="wat-we-vragen-per-fase" class="slide level2 compact">
+<h2>Wat we vragen, per fase</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<h3 id="nu-voorverkoop">Nu: voorverkoop</h3>
 <ul>
-<li>Bewaking van netwerken, servers en cloud</li>
-<li>Alarm, analyse en eerste ingreep</li>
-<li>Incidentrespons ter plekke, in het Nederlands</li>
-<li>Maandrapport voor directie en toezichthouder</li>
+<li><strong>Geen geld van financiers.</strong></li>
+<li>Oprichters: hooguit USD 5.000 eigen geld (plafond, aanname).</li>
+<li>Kosten van het cohort (circa EUR 7.000 = USD 7.694, aanname) pas als de aanbetalingen binnen zijn.</li>
 </ul>
-</div><div class="column" style="width:50%;">
-<h3 id="cyber-academy-wij-leiden-op">Cyber Academy: wij leiden op</h3>
+</div><div class="column" style="width:33%;">
+<h3 id="fase-1-alleen-na-een-go">Fase 1: alleen na een go</h3>
 <ul>
-<li>SOC-analist in 12 weken, met stage in ons SOC</li>
-<li>IT-team naar security (in-company)</li>
-<li>Bewustwording voor medewerkers</li>
+<li>Financiering van het tekort van route 3a.</li>
+<li>Model, mediaan: circa USD 30.000 met en USD 30.000 zonder prijsindex.</li>
+<li>In 1 op 10 berekeningen meer: USD 55.000 of 65.000.</li>
+<li>Vóór gebruikelijk loon.</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3 id="soc">SOC</h3>
+<ul>
+<li><strong>Niets</strong>, tot er een bindend contract is.</li>
+</ul>
+<h3 id="talentprogramma">Talentprogramma</h3>
+<ul>
+<li>Een kleine SUMS-SU-aanvraag <span class="bronref">(<a href="https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten" title="SUMS-SU Maatschappelijke activiteiten: open 1 okt 2026 tot 11 jan 2027 17:00; klein €5.000–€25.000, groot €25.000–€500.000; budget €5,5 mln.">rvo.nl</a><sup><a href="https://web.archive.org/web/20261118211551/https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span> door een Surinaamse stichting, pas als die bestaat. Voor het bedrijf vragen wij geen subsidie.</li>
 </ul>
 </div></div>
+<p><span class="bron">Tekort bij een salaris van USD 750 per oprichter per maand, scenario B, 2.000 berekeningen. Bron: haalbaarheidsstudie hoofdstuk 1, kader “Wat we vragen”.</span></p>
+</section>
+<section id="go-of-stop-vaste-poorten-voorstel-uit-de-studie" class="slide level2 dicht">
+<h2>Go of stop: vaste poorten (voorstel uit de studie)</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poort</th>
+<th>Wanneer</th>
+<th>Door als</th>
+<th>Anders</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>V0</strong> Voorverkoop</td>
+<td>uiterlijk 31 maart 2027</td>
+<td>minstens 8 zetels met aanbetaling, circa EUR 2.400 per zetel</td>
+<td><strong>stop</strong>: niets doen</td>
+</tr>
+<tr class="even">
+<td><strong>F0</strong> Fiscalist</td>
+<td>vóór een Nederlandse BV</td>
+<td>schriftelijk antwoord: gebruikelijk loon is betaalbaar</td>
+<td>geen Nederlandse BV</td>
+</tr>
+<tr class="odd">
+<td><strong>V1</strong> Nederlandse vraag</td>
+<td>eind 2027</td>
+<td>bewijs voor circa 30 betaalde Nederlandse zetels per jaar vanaf 2028</td>
+<td><strong>stop</strong></td>
+</tr>
+<tr class="even">
+<td><strong>G0</strong> Surinaams cohort</td>
+<td>pas na V0</td>
+<td>≥ 10 zetels van ≥ 2 werkgevers, volledig vooruitbetaald</td>
+<td>wachten</td>
+</tr>
+<tr class="odd">
+<td><strong>G4</strong> Academy open</td>
+<td>na cohort 1</td>
+<td>80% maakt af, 75% slaagt, tweede betalende werkgever, marge ≥ 15%</td>
+<td>bijsturen of stoppen</td>
+</tr>
+<tr class="even">
+<td><strong>SOC</strong></td>
+<td>geparkeerd</td>
+<td>bindend contract én een nieuwe doorrekening die het draagt</td>
+<td>deur blijft dicht</td>
+</tr>
+</tbody>
+</table>
 <div class="anker">
-<p>De Academy levert analisten aan het SOC. Het SOC geeft cursisten echte praktijk.</p>
+<p>Minder dan 8 zetels is stop. Door gaan vraagt circa 30 betaalde Nederlandse zetels per jaar vanaf 2028.</p>
 </div>
-</section>
-<section id="pakketten" class="slide level2">
-<h2>Pakketten</h2>
-<div class="pakketten">
-<div class="pakket">
-<p><span class="label">Pilot</span></p>
-<h3 id="wacht-basis">Wacht Basis</h3>
-<p><span class="prijs">USD 900</span> <span class="per">per maand</span></p>
-<ul>
-<li>werkdagen 08–17</li>
-<li>maandrapport in gewone taal</li>
-<li>instap voor de eerste klanten</li>
-</ul>
-</div>
-<div class="pakket uitgelicht">
-<p><span class="label">Meest gekozen</span></p>
-<h3 id="wacht-plus">Wacht Plus</h3>
-<p><span class="prijs">± USD 1.400</span> <span class="per">per maand</span></p>
-<ul>
-<li>08–24 bewaakt</li>
-<li>’s nachts analist op afroep</li>
-<li>incidentrespons op locatie</li>
-</ul>
-</div>
-<div class="pakket">
-<p><span class="label">Vanaf 12 klanten</span></p>
-<h3 id="wacht-continu">Wacht Continu</h3>
-<p><span class="prijs">vanaf USD 2.000</span> <span class="per">per maand</span></p>
-<ul>
-<li>24/7 bewaking</li>
-<li>OT voor de energieketen</li>
-<li>vaste nachtploeg</li>
-</ul>
-</div>
-<div class="pakket academy">
-<p><span class="label">Cyber Academy</span></p>
-<h3 id="soc-analist">SOC-analist</h3>
-<p><span class="prijs">USD 1.500</span> <span class="per">per deelnemer</span></p>
-<ul>
-<li>12 weken, avond en weekend</li>
-<li>stage in ons SOC</li>
-<li>prijs te toetsen aan koopkracht</li>
-</ul>
-</div>
-</div>
-<p><span class="bron">Losse diensten op offerte: incidentrespons, OSINT-scan, advies, OT. Prijzen zijn aannames voor het model (gemiddeld USD 1.700 na de start van 24/7), te toetsen bij pilotklanten.</span></p>
-</section>
-<section id="dezelfde-nacht-nu-en-met-ons" class="slide level2">
-<h2>Dezelfde nacht: nu en met ons</h2>
-<div class="proces">
-<p><span class="baan-label rood">Nu</span></p>
-<div class="stappen rood">
-<p><span class="stap"><strong>02:07</strong> Onbekende login op de mailserver van een bank</span> <span class="stap"><strong>02:07–08:30</strong> Niemand kijkt. De aanvaller zoekt verder</span> <span class="stap"><strong>08:30</strong> Medewerker merkt het, IT belt rond</span> <span class="stap"><strong>dag 1–3</strong> Expert uit het buitenland inhuren, wachten op vlucht</span> <span class="stap eind"><strong>gevolg</strong> Data weg, mogelijk losgeld</span></p>
-</div>
-<p><span class="baan-label groen">Met ons</span></p>
-<div class="stappen groen">
-<p><span class="stap"><strong>02:07</strong> Ons systeem ziet de onbekende login</span> <span class="stap"><strong>02:10</strong> Analist bevestigt: dit is echt</span> <span class="stap"><strong>02:15</strong> Telefoon naar de IT-verantwoordelijke, Nederlands, zelfde tijdzone</span> <span class="stap"><strong>02:30</strong> Account geblokkeerd, bewijs veiliggesteld</span> <span class="stap eind"><strong>09:00</strong> Rapport bij de directie. Geen losgeld</span></p>
-</div>
-</div>
-<p><span class="bron">Illustratief scenario, geen echt incident. “Nu” volgt de praktijk die de ICT Associatie beschrijft: terugvallen op dure buitenlandse expertise <span class="bronref">(<a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="AZP getroffen door ransomware; slachtoffers moeten terugvallen op dure buitenlandse expertise.">ict-as.sr</a><sup><a href="kopie/ictas-ransomware.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>.</span></p>
 </section></section>
 <section>
-<section id="waarom-wij" class="title-slide slide level1 center">
-<h1>Waarom wij</h1>
+<section id="wie-en-wat-nu" class="title-slide slide level1 center">
+<h1>Wie en wat nu</h1>
 
 </section>
-<section id="waarom-dit-team-het-goed-gaat-doen" class="slide level2">
-<h2>Waarom dit team het goed gaat doen</h2>
+<section id="het-team" class="slide level2 compact">
+<h2>Het team</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="erwin-hendriks-manager">Erwin Hendriks, manager</h3>
+<div class="column" style="width:33%;">
+<h3 id="erwin-hendriks">Erwin Hendriks</h3>
+<p>oprichter, security operations</p>
 <ul>
 <li>Manager Security Operations</li>
 <li>Leidde een 24/7 SOC-team</li>
 <li>Incident responder, teamleider beheer</li>
 </ul>
-</div><div class="column" style="width:50%;">
-<h3 id="christiaan-verhoef-trainer">Christiaan Verhoef, trainer</h3>
+</div><div class="column" style="width:33%;">
+<h3 id="christiaan-verhoef">Christiaan Verhoef</h3>
+<p>oprichter, opleiden</p>
 <ul>
 <li>Zette opleidingen en trainersteams op</li>
 <li>Docent ICT, lableider Windesheim</li>
-<li>Field engineer energiesector (BP, Statoil)</li>
+<li>Field engineer energiesector</li>
+</ul>
+</div><div class="column" style="width:33%;">
+<h3 id="derde-oprichter">Derde oprichter</h3>
+<p>lokaal ondernemer in Paramaribo</p>
+<ul>
+<li>Lokale aanwezigheid en netwerk</li>
+<li>Alleen aandelen, geen salaris</li>
 </ul>
 </div></div>
+<p>Twee oprichters met een laag salaris (het model rekent met USD 500 tot 1.250 per oprichter per maand). Ervaring is eigen opgave; de cv’s zijn niet extern gecontroleerd.</p>
+<p><span class="klein"><strong>KOMPAS</strong> is een werknaam: Kennis, Ondersteuning, Monitoring, Preventie, Advies, Suriname. Onder voorbehoud van de handelsnaamcontrole bij de KKF; de naam bestaat al in andere sectoren <span class="bronref">(<a href="https://www.waterkant.net/suriname/2021/07/04/stichting-a-marron-kompas-eist-onmiddellijk-ontslag-directeur-van-telesur/" title="V13: er bestaat een Surinaamse organisatie 'Stichting A Marron KOMPAS' (actief in het nieuws in 2021).">waterkant.net</a><sup><a href="https://web.archive.org/web/20230208103217/https://www.waterkant.net/suriname/2021/07/04/stichting-a-marron-kompas-eist-onmiddellijk-ontslag-directeur-van-telesur/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>, <a href="https://gov.sr/stichting-a-marron-kompas-en-vids-bespreken-issues-met-president/" title="V13: Stichting A Marron Kompas overlegt met de president (overheidsbericht), dus een bekende naam in de Surinaamse beleidswereld.">gov.sr</a><sup><a href="https://web.archive.org/web/20261120135245/https://gov.sr/stichting-a-marron-kompas-en-vids-bespreken-issues-met-president/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>, <a href="https://dwtonline.com/elk-kind-in-suriname-moet-worden-gezien-en-begrepen/" title="V13: 'Kompas' is ook een bestaand Surinaams programma van de Nationale Stichting Kindereducatie Suriname (diagnostiek, remediëring en begeleiding van kind en gezin).">dwtonline.com</a><sup><a href="https://web.archive.org/web/20261120135310/https://dwtonline.com/elk-kind-in-suriname-moet-worden-gezien-en-begrepen/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>.</span></p>
 </section>
-<section id="ons-verschil" class="slide level2">
-<h2>Ons verschil</h2>
-<ul>
-<li><strong>Lokaal en Nederlandstalig</strong>: zelfde taal, tijdzone en wetgeving als de klant</li>
-<li><strong>Eigen talentpijplijn</strong>: wij lossen het tekort aan analisten zelf op</li>
-<li><strong>Betaalbaar</strong>: open-source techniek (Wazuh, OpenSearch, TheHive, MISP, Velociraptor)</li>
-<li><strong>Energie-kennis</strong>: IT én OT, net op tijd voor de oliesector</li>
-</ul>
-</section>
-<section id="wie-is-er-al" class="slide level2">
-<h2>Wie is er al?</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Partij</th>
-<th>Wat ze doen</th>
-<th>Omvang (openbaar)</th>
-<th>Klanten in Suriname</th>
-<th>Bron</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Secmentis</td>
-<td>pentests, incidentrespons, managed security</td>
-<td>internationaal adviesbureau, kantoor in Suriname niet bevestigd</td>
-<td>niet openbaar</td>
-<td><span class="bronref">(<a href="https://www.secmentis.com/suriname/paramaribo-cyber-security-services" title="Secmentis biedt pentests, incidentrespons en managed security in Paramaribo, Lelydorp, Brokopondo, Nieuw Nickerie en Moengo.">secmentis.com</a><sup><a href="kopie/secmentis-paramaribo.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://www.secmentis.com/suriname/services" title="Secmentis: managed security, monitoring van IT-infrastructuur.">secmentis.com</a><sup><a href="kopie/secmentis-diensten.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-</tr>
-<tr class="even">
-<td>OX88, Rosheuvel &amp; Partners</td>
-<td>IT- en securitydiensten, assessments</td>
-<td>lokale IT-dienstverleners</td>
-<td>niet openbaar</td>
-<td><span class="bronref">(<a href="https://elioplus.com/markdown/profiles/channel-partners/200625/ox88-it-solutions" title="OX88: hardware en diensten voor netwerk, connectiviteit en cybersecurity (firewalls, endpoint, pentests, vulnerability management).">elioplus.com</a><sup><a href="kopie/ox88-elioplus.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://www.bouncewatch.com/explore/startup/rosheuvel-partners-business-group-nv" title="Rosheuvel &amp; Partners (sinds 1996): IT-beheer, datacenter, cloud, cybersecurity en security assessments.">bouncewatch.com</a><sup><a href="kopie/rosheuvel-bouncewatch.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-</tr>
-<tr class="odd">
-<td>Telesur / Datasur</td>
-<td>datacenter, anti-DDoS; NOC wordt “Service Operations Center” (servicebeheer, geen beveiliging)</td>
-<td>enige commerciële datacenter van het land</td>
-<td>niet openbaar</td>
-<td><span class="bronref">(<a href="https://datasur.sr/about/" title="Datasur (opgericht door Telesur, 2014): datacenter met ISO 27001 en ISO 22301.">datasur.sr</a><sup><a href="kopie/datasur-about.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://telesur.sr/zakelijk/telesur-seogs/telesur-datasur-business-communication-data-management" title="Telesur en Datasur adverteren cybersecurity, anti-DDoS en ISO 27001-datacenter; geen SOC-dienst genoemd.">telesur.sr</a><sup><a href="kopie/telesur-datasur-zakelijk.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://datasur.sr/partnership-seshat-trade-solutions-nv/" title="Datasur wil zijn NOC op middellange termijn uitbreiden naar een 'Service Operations Center' (servicebeheer en rapportages), geen security-SOC.">datasur.sr</a><sup><a href="kopie/datasur-noc-naar-soc.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-</tr>
-<tr class="even">
-<td>e-Government</td>
-<td>bouwt eigen SOC, leidt 3 ambtenaren op</td>
-<td>alleen voor de overheid zelf</td>
-<td>n.v.t.</td>
-<td><span class="bronref">(<a href="https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf" title="e-Government (Kabinet van de President) werft drie ambtenaren die worden opgeleid tot SOC Level 1-analist: de overheid bouwt een eigen SOC.">gov.sr</a><sup><a href="kopie/gov-soc-analisten-vacature.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-</tr>
-<tr class="odd">
-<td>Ekco</td>
-<td>SOC’s in Dublin, VK en Maleisië; kantoor Trinidad</td>
-<td>18 banen in Trinidad tot 2027</td>
-<td>geen</td>
-<td><span class="bronref">(<a href="https://www.siliconrepublic.com/business/ekco-trinidad-and-tobago-office-caribbean-cybersecurity-ireland" title="Ekco opent kantoor in Trinidad en Tobago (18 banen tot 2027); SOC's in Dublin, VK en Maleisië.">siliconrepublic.com</a><sup><a href="kopie/ekco-trinidad.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Geen van hen noemt klantaantallen.</strong> Wat wel vaststaat: geen lokale partij biedt commerciële 24/7-bewaking én een opleiding. Datasur en e-Government zijn eerder partner of klant dan concurrent. Klantaantallen vragen we na in de gesprekken met pilotklanten.</p>
-</section></section>
-<section>
-<section id="strategie" class="title-slide slide level1 center">
-<h1>Strategie</h1>
-
-</section>
-<section id="hoe-we-groeien" class="slide level2">
-<h2>Hoe we groeien</h2>
-<div class="roadmap">
-<div class="fase">
-<p><span class="wanneer">nov 2026 – mrt 2027</span></p>
-<h3 id="voorbereiden">0 · Voorbereiden</h3>
-<p>rechtsvorm, partner, intentieverklaringen, subsidie SUMS-SU</p>
-<p><span class="poort">3 intentieverklaringen</span></p>
-</div>
-<div class="fase">
-<p><span class="wanneer">2027</span></p>
-<h3 id="pilot">1 · Pilot</h3>
-<p>Wacht Basis bij 3–4 klanten, 3 Academy-groepen</p>
-<p><span class="poort hard">6 betalende klanten in maand 12, anders stoppen of bijsturen</span></p>
-</div>
-<div class="fase">
-<p><span class="wanneer">2028</span></p>
-<h3 id="opschalen">2 · Opschalen</h3>
-<p>Wacht Plus, ankerklant, telecompartner verkoopt mee</p>
-<p><span class="poort">12 klanten</span></p>
-</div>
-<div class="fase doel">
-<p><span class="wanneer">vanaf 12 klanten</span></p>
-<h3 id="section">3 · 24/7</h3>
-<p>Wacht Continu, OT voor de energieketen</p>
-<p><span class="poort">positieve kasstroom</span></p>
-</div>
-</div>
-<div class="kanalen">
-<p><span class="kanaal"><strong>Ankerklant</strong> bank of telecom als referentie</span> <span class="kanaal"><strong>Telecompartner</strong> verkoopt mee aan zijn zakelijke klanten</span> <span class="kanaal"><strong>Academy</strong> cursussen brengen bedrijven binnen</span> <span class="kanaal"><strong>Overheid</strong> als opleidingsklant <span class="bronref">(<a href="https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf" title="e-Government (Kabinet van de President) werft drie ambtenaren die worden opgeleid tot SOC Level 1-analist: de overheid bouwt een eigen SOC.">gov.sr</a><sup><a href="kopie/gov-soc-analisten-vacature.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></span></p>
-</div>
-</section></section>
-<section>
-<section id="risicos" class="title-slide slide level1 center">
-<h1>Risico’s</h1>
-
-</section>
-<section id="risicoanalyse" class="slide level2">
-<h2>Risicoanalyse</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Risico</th>
-<th>Kans</th>
-<th>Impact</th>
-<th>Wat we doen</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Te weinig klanten: markt nog niet geteld</td>
-<td>hoog</td>
-<td>hoog</td>
-<td>telling per segment; poort in maand 12</td>
-</tr>
-<tr class="even">
-<td>Analisten vertrekken naar het buitenland</td>
-<td>hoog</td>
-<td>middel</td>
-<td>eigen opleiding, binding, 25% verloop ingerekend</td>
-</tr>
-<tr class="odd">
-<td>Stroomtekort <span class="bronref">(<a href="https://keynews.sr/en/electricity-sector-plan-must-protect-suriname-against-a-new-power-crisis/" title="Energieregulator EAS waarschuwt voor structurele stroomtekorten; energiebesparing mag geen structurele oplossing worden.">keynews.sr</a><sup><a href="kopie/keynews-stroomtekort.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-<td>middel</td>
-<td>hoog</td>
-<td>UPS, generator, back-up in de cloud</td>
-</tr>
-<tr class="even">
-<td>Krappe economie tot 2028 <span class="bronref">(<a href="https://www.imf.org/en/news/articles/2026/01/28/pr-26025-suriname-imf-executive-board-concludes-2025-article-iv-consultation" title="Groei vertraagt door minder goudproductie; rond 4% tot 2028, daarna circa 30% door offshore-olie. Schuld circa 106% bbp.">imf.org</a><sup><a href="kopie/imf-pr-26-025.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-<td>hoog</td>
-<td>middel</td>
-<td>start klein (8x5), 24/7 pas bij 12 klanten</td>
-</tr>
-<tr class="odd">
-<td>Klanten betalen laat</td>
-<td>middel</td>
-<td>middel</td>
-<td>2 maanden vertraging ingerekend; prijzen in USD</td>
-</tr>
-<tr class="even">
-<td>Datasur of overheid bouwt zelf <span class="bronref">(<a href="https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf" title="e-Government (Kabinet van de President) werft drie ambtenaren die worden opgeleid tot SOC Level 1-analist: de overheid bouwt een eigen SOC.">gov.sr</a><sup><a href="kopie/gov-soc-analisten-vacature.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://datasur.sr/partnership-seshat-trade-solutions-nv/" title="Datasur wil zijn NOC op middellange termijn uitbreiden naar een 'Service Operations Center' (servicebeheer en rapportages), geen security-SOC.">datasur.sr</a><sup><a href="kopie/datasur-noc-naar-soc.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-<td>middel</td>
-<td>hoog</td>
-<td>partner worden: opleiding en tweede lijn leveren</td>
-</tr>
-<tr class="odd">
-<td>Aansprakelijkheid na een gemist incident</td>
-<td>laag</td>
-<td>hoog</td>
-<td>heldere contracten, beroepsverzekering</td>
-</tr>
-<tr class="even">
-<td>Afhankelijk van twee oprichters</td>
-<td>middel</td>
-<td>hoog</td>
-<td>lokale manager vanaf maand 6 ingerekend</td>
-</tr>
-</tbody>
-</table>
-</section></section>
-<section>
-<section id="financiële-projectie" class="title-slide slide level1 center">
-<h1>Financiële projectie</h1>
-
-</section>
-<section id="drie-scenarios-alleen-suriname-zonder-subsidie" class="slide level2">
-<h2>Drie scenario’s (alleen Suriname, zonder subsidie)</h2>
-<div id="cell-tabel-scenarios" class="cell" data-execution_count="2">
-<div id="tabel-scenarios" class="cell-output cell-output-display cell-output-markdown" data-execution_count="2">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>USD</th>
-<th style="text-align: right;">Tegenvallend</th>
-<th style="text-align: right;">Normaal</th>
-<th style="text-align: right;">Optimistisch</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Omzet 2027</td>
-<td style="text-align: right;">40.026</td>
-<td style="text-align: right;">73.965</td>
-<td style="text-align: right;">91.956</td>
-</tr>
-<tr class="even">
-<td>Omzet 2028</td>
-<td style="text-align: right;">72.493</td>
-<td style="text-align: right;">165.231</td>
-<td style="text-align: right;">310.398</td>
-</tr>
-<tr class="odd">
-<td>Omzet 2029</td>
-<td style="text-align: right;">95.319</td>
-<td style="text-align: right;">314.193</td>
-<td style="text-align: right;">584.605</td>
-</tr>
-<tr class="even">
-<td>Resultaat 2027</td>
-<td style="text-align: right;">-134.374</td>
-<td style="text-align: right;">-93.235</td>
-<td style="text-align: right;">-75.244</td>
-</tr>
-<tr class="odd">
-<td>Resultaat 2028</td>
-<td style="text-align: right;">-132.123</td>
-<td style="text-align: right;">-28.537</td>
-<td style="text-align: right;">55.335</td>
-</tr>
-<tr class="even">
-<td>Resultaat 2029</td>
-<td style="text-align: right;">-119.619</td>
-<td style="text-align: right;">44.425</td>
-<td style="text-align: right;">226.155</td>
-</tr>
-<tr class="odd">
-<td>Klanten eind 2029</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">26</td>
-</tr>
-<tr class="even">
-<td>Start 24/7</td>
-<td style="text-align: right;">niet binnen 3 jaar</td>
-<td style="text-align: right;">jul 2029</td>
-<td style="text-align: right;">jul 2028</td>
-</tr>
-<tr class="odd">
-<td>Break-even</td>
-<td style="text-align: right;">niet binnen 3 jaar</td>
-<td style="text-align: right;">mrt 2029</td>
-<td style="text-align: right;">mei 2028</td>
-</tr>
-<tr class="even">
-<td><strong>Financieringsbehoefte</strong></td>
-<td style="text-align: right;"><strong>468.935</strong></td>
-<td style="text-align: right;"><strong>245.650</strong></td>
-<td style="text-align: right;"><strong>202.268</strong></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><span class="bron">Tegenvallend: kleinere markt (25), tragere verkoop, meer uitval, duurdere analisten. Normaal: plan met alle kosten, inclusief oprichters en betaaltermijn. Optimistisch: ankerklant en telecompartner, 24/7 met consignatie. Bron: <code>model.py</code>.</span></p>
-</section>
-<section id="kaspositie-per-maand" class="slide level2">
-<h2>Kaspositie per maand</h2>
-<div id="cell-grafiek-kas" class="cell" data-fig-height="4.6" data-fig-width="11" data-execution_count="3">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="presentatie_files/figure-revealjs/grafiek-kas-output-1.png" id="grafiek-kas" width="949" height="469"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="wat-de-cijfers-zeggen" class="slide level2">
-<h2>Wat de cijfers zeggen</h2>
-<ul>
-<li><strong>Normaal:</strong> we hebben circa USD 245.650 nodig. Break-even rond mrt 2029. Bij onzekere aannames (Monte Carlo, 2.000 trekkingen) is de behoefte in 8 van de 10 gevallen lager dan USD 320.889.</li>
-<li><strong>Optimistisch:</strong> met een ankerklant daalt de behoefte naar USD 202.268 en zijn we in mei 2028 winstgevend.</li>
-<li><strong>Tegenvallend:</strong> het SOC wordt nooit winstgevend. Daarom de <strong>poort in maand 12</strong>: zijn er dan geen 6 betalende klanten, dan stoppen of omvormen tot alleen Academy. Het verlies blijft dan beperkt tot circa USD 211.288, waarvan USD 75.000 de startinvestering.</li>
-</ul>
-<p><span class="klein">Grootste onzekerheid: het aantal bereikbare klanten (45 in het model) is nog <strong>niet</strong> geteld. Subsidie (zie bijlage) zit niet in deze cijfers.</span></p>
-</section></section>
-<section>
-<section id="wat-we-nodig-hebben" class="title-slide slide level1 center">
-<h1>Wat we nodig hebben</h1>
-
-</section>
-<section id="oproep" class="slide level2 donker">
-<h2>Oproep</h2>
+<section id="doe-mee" class="slide level2 donker">
+<h2>Doe mee</h2>
 <ol type="1">
-<li><strong>3–4 pilotklanten</strong> met een intentieverklaring, vóór maart 2027</li>
-<li><strong>Eén ankerklant</strong>: een bank of telecombedrijf als eerste referentie</li>
-<li><strong>Startkapitaal</strong> van circa USD 245.650, met reserve tot USD 320.889</li>
-<li><strong>Lokale partner</strong> bevestigd: ruimte, stroom, netwerk, rechtsvorm</li>
-<li><strong>Een Surinaamse stichting</strong> als aanvrager voor SUMS-SU (deadline 11 januari 2027)</li>
-<li><strong>Introducties</strong> bij DNV-CSIRT, CBvS, Staatsolie-leveranciers en ministeries</li>
+<li><strong><a href="../academy.html#voorinschrijving">Schrijf je in voor het avondtraject</a>:</strong> Nederlandstalig, tien weken, circa EUR 2.400. Voorinschrijving met aanbetaling, terug als de groep niet doorgaat (voorstel; een jurist toetst dit).</li>
+<li><strong><a href="../contact.html#werkgevers">Werkgevers</a>:</strong> sponsor zetels voor je medewerkers, of zeg plekken toe in een besloten cohort.</li>
+<li><strong>Banken en werkgevers in Suriname:</strong> een gesprek van een uur over wat jullie nodig hebben.</li>
+<li><strong><a href="../contact.html#partners">Partners</a>:</strong> een opleidingspartner, een fiscalist en een Surinaamse stichting voor het talentprogramma.</li>
 </ol>
 <div class="anker">
-<p>Zodat iemand in Paramaribo de telefoon opneemt.</p>
+<p>Eerst bewijzen, dan bouwen. Elke deur gaat pas open als de vorige iets heeft bewezen.</p>
 </div>
 </section></section>
 <section>
@@ -723,121 +554,24 @@ Christiaan Verhoef &amp; Erwin Hendriks
 <h1>Bijlagen</h1>
 
 </section>
-<section id="bijlage-a-subsidies-op-volgorde-van-haalbaarheid" class="slide level2">
-<h2>Bijlage A · Subsidies, op volgorde van haalbaarheid</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>#</th>
-<th>Regeling</th>
-<th>Bedrag</th>
-<th>Deadline</th>
-<th>Kans</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td><a href="https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten">SUMS-SU klein</a> <span class="bronref">(<a href="https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten" title="SUMS-SU Maatschappelijke activiteiten: open 1 okt 2026 tot 11 jan 2027 17:00; klein €5.000–€25.000, groot €25.000–€500.000; budget €5,5 mln.">rvo.nl</a><sup><a href="kopie/rvo-sums-su-maatschappelijk.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-<td>€5.000–€25.000</td>
-<td><strong>11 jan 2027, 17:00</strong></td>
-<td>redelijk</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td><a href="https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten">SUMS-SU groot</a> <span class="bronref">(<a href="https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten" title="SUMS-SU Maatschappelijke activiteiten: open 1 okt 2026 tot 11 jan 2027 17:00; klein €5.000–€25.000, groot €25.000–€500.000; budget €5,5 mln.">rvo.nl</a><sup><a href="kopie/rvo-sums-su-maatschappelijk.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-<td>€25.000–€500.000</td>
-<td><strong>11 jan 2027, 17:00</strong></td>
-<td>matig</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td><a href="https://dwtonline.com/nederland-geeft-opnieuw-10-miljoen-euro-voor-makandra-project/">Makandra-2</a> <span class="bronref">(<a href="https://dwtonline.com/nederland-geeft-opnieuw-10-miljoen-euro-voor-makandra-project/" title="Nederland geeft opnieuw €10 miljoen voor Makandra; projecten moeten een gezamenlijk belang van beide landen dienen.">dwtonline.com</a><sup><a href="kopie/dwt-makandra-2.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-<td>deel van €10 mln</td>
-<td>doorlopend, via ministerie</td>
-<td>matig</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td><a href="https://www.rvo.nl/subsidies-financiering/maatschappelijke-initiatieven-slavernijverleden-suriname">SUMS-SU Capaciteitsversterking</a></td>
-<td>onbekend</td>
-<td>ronde nog niet open</td>
-<td>onbekend</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td><a href="https://www.rvo.nl/subsidies-financiering/dhi-subsidieregeling/dhi-haalbaarheidsstudies">DHI Haalbaarheidsstudie</a> <span class="bronref">(<a href="https://www.rvo.nl/subsidies-financiering/dhi-subsidieregeling/dhi-haalbaarheidsstudies" title="DHI Haalbaarheidsstudies: open tot 31 dec 2026; 50% of 70% van de kosten, max €100.000, min €25.000.">rvo.nl</a><sup><a href="kopie/rvo-dhi-haalbaarheid.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-<td>50–70%, max €100.000</td>
-<td><strong>31 dec 2026</strong></td>
-<td>laag</td>
-</tr>
-</tbody>
-</table>
-<p>SUMS-SU betaalt alleen een <strong>non-profit opleidingsdeel</strong>, niet het commerciële SOC. Geen subsidie maar wel nuttig: EU-project LAC4 met Suriname als projectland <span class="bronref">(<a href="https://global-threats.europa.eu/our-projects/lac4-latin-american-and-caribbean-cyber-competence-centre_en" title="EU-project LAC4 (cybercompetentiecentrum, €1,4 mln, sep 2025 – dec 2026) noemt Suriname als projectland; focus vitale infrastructuur.">global-threats.europa.eu</a><sup><a href="kopie/eu-lac4-competence-centre.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, en IDB-aanbestedingen als omzet.</p>
-<p><strong>Wat we per regeling nog moeten doen:</strong> actielijst op aanvraag beschikbaar</p>
+<section id="bijlage-a-meer-lezen" class="slide level2">
+<h2>Bijlage A · Meer lezen</h2>
+<ul>
+<li><strong>Haalbaarheidsstudie</strong> Cyber Academy en SOC Suriname, 20 november 2026: vertrouwelijk, inzage op aanvraag via christiaan_gerardo@hotmail.com. Besluit in hoofdstuk 1, routes in hoofdstuk 7, poorten in hoofdstuk 11.</li>
+<li><strong>Rekenmodel:</strong> <code>onderzoek/levensvatbaarheid/ronde9/model/resultaten.json</code>, 2.000 berekeningen per scenario. Alle modelcijfers in deze pitch komen live uit de modelbestanden; feiten uit bronnen dragen een bewijsnummer.</li>
+<li><strong>Bewijsmap:</strong> elke bewering heeft een nummer, een bron, een archieflink en een lokale kopie: inzage samen met de studie, op aanvraag.</li>
+<li><strong>De vorige pitch</strong> (oud plan, SOC eerst), ter vergelijking: <a href="oud/">naar de oude pitch</a>. Dat plan is losgelaten.</li>
+</ul>
+<p><span class="klein">Ook getoetst en nu niet gekozen: Infra (open-source hosting) niet doen, Serious Games wachten. De structuur (Nederlandse BV boven een Surinaamse NV en een stichting) komt pas na de voorverkoop en fiscaal advies.</span></p>
 </section>
-<section id="bijlage-b-mogelijke-klanten" class="slide level2">
-<h2>Bijlage B · Mogelijke klanten</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Segment</th>
-<th>Organisaties (kandidaten)</th>
-<th>Waarom zij</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Banken</td>
-<td>DSB, Hakrinbank, Finabank <span class="bronref">(<a href="https://www.finabanknv.com/media/197480/Persbericht_ISO_Certificering.pdf" title="Finabank is als eerste Surinaamse bank ISO/IEC 27001:2022-gecertificeerd.">finabanknv.com</a><sup><a href="kopie/finabank-iso27001.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, Republic Bank, Southern Commercial Bank, Postspaarbank, Volkskredietbank, Godo</td>
-<td>toezicht CBvS <span class="bronref">(<a href="https://www.cbvs.sr/en/113-general-home/1572-closing-remarks-governor-cbvs-on-the-occasion-of-the-caribbean-cyber-security-cyber-drill-july-4-2017-06-juli-2017" title="CBvS organiseerde een Caribische cyberdrill gericht op bescherming van het financiële systeem.">cbvs.sr</a><sup><a href="kopie/cbvs-cyberdrill-toespraak.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, ISO 27001 komt op <span class="bronref">(<a href="https://www.finabanknv.com/media/197480/Persbericht_ISO_Certificering.pdf" title="Finabank is als eerste Surinaamse bank ISO/IEC 27001:2022-gecertificeerd.">finabanknv.com</a><sup><a href="kopie/finabank-iso27001.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-</tr>
-<tr class="even">
-<td>Verzekeraars, pensioen</td>
-<td>Assuria, Fatum, Self Reliance, Parsasco</td>
-<td>persoonsgegevens, toezicht CBvS</td>
-</tr>
-<tr class="odd">
-<td>Telecom en datacenter</td>
-<td>Telesur, Datasur <span class="bronref">(<a href="https://datasur.sr/about/" title="Datasur (opgericht door Telesur, 2014): datacenter met ISO 27001 en ISO 22301.">datasur.sr</a><sup><a href="kopie/datasur-about.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://telesur.sr/zakelijk/telesur-seogs/telesur-datasur-business-communication-data-management" title="Telesur en Datasur adverteren cybersecurity, anti-DDoS en ISO 27001-datacenter; geen SOC-dienst genoemd.">telesur.sr</a><sup><a href="kopie/telesur-datasur-zakelijk.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, Digicel</td>
-<td>partner of klant: tweede lijn, verkoopkanaal</td>
-</tr>
-<tr class="even">
-<td>Energie en olieketen</td>
-<td>Staatsolie <span class="bronref">(<a href="https://www.oedigital.com/news/543114-totalenergies-granmorgu-project-on-track-for-mid-2028-first-oil" title="Staatsolie: GranMorgu op schema voor eerste olie medio 2028.">oedigital.com</a><sup><a href="kopie/oedigital-granmorgu-2028.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, leveranciers van TotalEnergies <span class="bronref">(<a href="https://corporate.totalenergies.no/news-overview/suriname-totalenergies-announces-final-investment-decision-granmorgu-development-block" title="GranMorgu (Blok 58): investering circa USD 10,5 mld, FPSO 220.000 vaten per dag, eerste olie 2028.">corporate.totalenergies.no</a><sup><a href="kopie/totalenergies-granmorgu-fid.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, EBS</td>
-<td>eisen van internationale opdrachtgevers; OT</td>
-</tr>
-<tr class="odd">
-<td>Overheid</td>
-<td>e-Government <span class="bronref">(<a href="https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf" title="e-Government (Kabinet van de President) werft drie ambtenaren die worden opgeleid tot SOC Level 1-analist: de overheid bouwt een eigen SOC.">gov.sr</a><sup><a href="kopie/gov-soc-analisten-vacature.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, DNV-CSIRT <span class="bronref">(<a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack" title="Overheidsnetwerk onder malware-/DDoS-aanval; DNV-CSIRT activeert protocollen met Datasur, Telesur, e-GOV en TAS.">keynews.sr</a><sup><a href="kopie/keynews-overheidsnetwerk-aanval.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, ministeries</td>
-<td>opleiding en tweede lijn bij incidenten</td>
-</tr>
-<tr class="even">
-<td>Zorg</td>
-<td>AZP <span class="bronref">(<a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/" title="AZP getroffen door ransomware; slachtoffers moeten terugvallen op dure buitenlandse expertise.">ict-as.sr</a><sup><a href="kopie/ictas-ransomware.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span>, ’s Lands Hospitaal, Diakonessenhuis, SZF</td>
-<td>getroffen door ransomware; patiëntgegevens</td>
-</tr>
-<tr class="odd">
-<td>Mijnbouw</td>
-<td>Newmont Suriname, Rosebel</td>
-<td>internationale moederbedrijven met eisen</td>
-</tr>
-<tr class="even">
-<td>Leveranciers van NL-klanten</td>
-<td>IT, logistiek, administratie</td>
-<td>Cyberbeveiligingswet via de klant <span class="bronref">(<a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht" title="De Cyberbeveiligingswet (Nederlandse NIS2) is per 15 augustus 2026 van kracht.">rijksoverheid.nl</a><sup><a href="kopie/rijksoverheid-cbw-van-kracht.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>, <a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/94075" title="Europese cybereisen (NIS2) raken Surinaamse leveranciers van Nederlandse klanten; incidenten worden niet altijd openbaar.">starnieuws.com</a><sup><a href="kopie/starnieuws-eu-cyberwet.pdf" title="Lokale kopie als de bron offline is">kopie</a></sup>)</span></td>
-</tr>
-</tbody>
-</table>
-<p><span class="bron">Namen zonder nummer zijn bekende spelers, nog niet vastgelegd in de bewijsmap. Volgende stap: telling per segment via CBvS-registers en KKF.</span></p>
-</section>
-<section id="bijlage-c-bronnen" class="slide level2 bronnenlijst scrollable">
-<h2>Bijlage C · Bronnen</h2>
+<section id="bijlage-b-bronnen" class="slide level2 bronnenlijst scrollable">
+<h2>Bijlage B · Bronnen</h2>
 <div id="cell-bronnenlijst" class="cell" data-execution_count="4">
 <div id="bronnenlijst" class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
 <table class="caption-top">
 <thead>
 <tr class="header">
+<th>Nr</th>
 <th>Bewering</th>
 <th>Bron</th>
 <th>Datum</th>
@@ -845,174 +579,196 @@ Christiaan Verhoef &amp; Erwin Hendriks
 </thead>
 <tbody>
 <tr class="odd">
+<td>I19</td>
+<td>ECB-referentiekoers 19 nov 2026: 1 EUR = 1,0992 USD. Gebruikt om EUR-prijzen (Nextcloud, Hetzner) om te rekenen.</td>
+<td><a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml">ecb.europa.eu</a> · <a href="https://web.archive.org/web/20261120140433/https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml">archief</a></td>
+<td>19 nov 2026</td>
+</tr>
+<tr class="even">
+<td>D4</td>
 <td>AZP getroffen door ransomware; slachtoffers moeten terugvallen op dure buitenlandse expertise.</td>
-<td><a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/">ict-as.sr</a> · <a href="kopie/ictas-ransomware.pdf">kopie</a> · <a href="http://web.archive.org/web/20261116140851/https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/">archief</a></td>
+<td><a href="https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/">ict-as.sr</a> · <a href="http://web.archive.org/web/20261116140851/https://ict-as.sr/ransomware-voorkom-dat-u-het-volgende-slachtoffer-wordt/">archief</a></td>
 <td>onbekend (na AZP-incident)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
+<td>D1</td>
 <td>Overheidsnetwerk onder malware-/DDoS-aanval; DNV-CSIRT activeert protocollen met Datasur, Telesur, e-GOV en TAS.</td>
-<td><a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack">keynews.sr</a> · <a href="kopie/keynews-overheidsnetwerk-aanval.pdf">kopie</a> · <a href="http://web.archive.org/web/20251204195237/https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack/">archief</a></td>
+<td><a href="https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack">keynews.sr</a> · <a href="http://web.archive.org/web/20251204195237/https://keynews.sr/surinaams-overheidsnetwerk-onder-cyber-attack/">archief</a></td>
 <td>30 mei 2024</td>
 </tr>
-<tr class="odd">
+<tr class="even">
+<td>D2</td>
 <td>DDoS-aanval op overheidsnetwerk; e-GOV-website offline; status geel.</td>
-<td><a href="https://www.surinametimes.com/cyber-attack-on-governments-network/">surinametimes.com</a> · <a href="kopie/surinametimes-aanval-overheid.pdf">kopie</a> · <a href="http://web.archive.org/web/20241105011107/http://www.surinametimes.com/cyber-attack-on-governments-network/">archief</a></td>
+<td><a href="https://www.surinametimes.com/cyber-attack-on-governments-network/">surinametimes.com</a> · <a href="http://web.archive.org/web/20241105011107/http://www.surinametimes.com/cyber-attack-on-governments-network/">archief</a></td>
 <td>31 mei 2024</td>
 </tr>
-<tr class="even">
+<tr class="odd">
+<td>K4</td>
 <td>Ransomware legt de Belastingdienst van Curaçao tijdelijk plat; meerdere overheden in de Caribische delen van het Koninkrijk getroffen.</td>
-<td><a href="https://nltimes.nl/node/82197">nltimes.nl</a> · <a href="kopie/nltimes-curacao-belastingdienst.pdf">kopie</a></td>
+<td><a href="https://nltimes.nl/node/82197">nltimes.nl</a> · <a href="https://web.archive.org/web/20261118211158/https://nltimes.nl/2025/08/02/ransomware-attacks-cripple-government-services-across-dutch-caribbean-islands">archief</a></td>
 <td>2 aug 2025</td>
 </tr>
+<tr class="even">
+<td>R1</td>
+<td>Global Cybersecurity Index 2024 (ITU): score 34,78.</td>
+<td><a href="https://pulse.internetsociety.org/en/reports/SR">pulse.internetsociety.org</a> · <a href="https://web.archive.org/web/20261116140343/https://pulse.internetsociety.org/en/reports/SR/">archief</a></td>
+<td>opgehaald 16 nov 2026</td>
+</tr>
 <tr class="odd">
-<td>Minstens 121 unieke ransomware-aanvallen in het Koninkrijk in 2024 (Cybersecuritybeeld Nederland 2025).</td>
-<td><a href="https://www.curacaochronicle.com/post/local/ransomware-attacks-skyrocket-over-120-incidents-in-the-kingdom-caribbean-businesses-warned-to-prepare">curacaochronicle.com</a> · <a href="kopie/curacao-121-ransomware.pdf">kopie</a></td>
-<td>28 nov 2025</td>
+<td>R2</td>
+<td>NCSI: score 21,67, plaats 135; GCI-tier T4. 0% op beleid, opleiding, R&amp;D, vitale infrastructuur, persoonsgegevens en crisisbeheer.</td>
+<td><a href="https://ncsi.ega.ee/country/sr/">ncsi.ega.ee</a> · <a href="https://web.archive.org/web/20261116140423/https://ncsi.ega.ee/country/sr/">archief</a></td>
+<td>versie 15 apr 2025</td>
 </tr>
 <tr class="even">
-<td>Slechts 19% van de ransomware-aanvallen wordt openbaar gemeld.</td>
-<td><a href="https://www.curacaochronicle.com/post/local/only-19-of-ransomware-attacks-are-publicly-reported-expert-warns">curacaochronicle.com</a> · <a href="kopie/curacao-19-procent-gemeld.pdf">kopie</a></td>
-<td>6 aug 2025</td>
+<td>R3</td>
+<td>Geen nationale cybercrime-strategie; Wetboek van Strafrecht 2015 grotendeels in lijn met Boedapest-verdrag.</td>
+<td><a href="https://www.coe.int/en/web/octopus/-/suriname">coe.int</a> · <a href="https://web.archive.org/web/20261116141313/https://www.coe.int/en/web/octopus/-/suriname">archief</a></td>
+<td>opgehaald 16 nov 2026</td>
 </tr>
 <tr class="odd">
-<td>Europese cybereisen (NIS2) raken Surinaamse leveranciers van Nederlandse klanten; incidenten worden niet altijd openbaar.</td>
-<td><a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/94075">starnieuws.com</a> · <a href="kopie/starnieuws-eu-cyberwet.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116141013/https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/94075">archief</a></td>
-<td>niet op pagina (opgehaald 16 nov 2026)</td>
+<td>R4</td>
+<td>Wet Bescherming Privacy en Persoonsgegevens ligt als ontwerp bij DNA, met privacy by design en by default.</td>
+<td><a href="https://www.dna.sr/media/2w5lbamt/wet_bescherming_privacy_en_persoonsgegevens.pdf">dna.sr</a> · <a href="https://web.archive.org/web/20261116141443/https://www.dna.sr/media/2w5lbamt/wet_bescherming_privacy_en_persoonsgegevens.pdf">archief</a></td>
+<td>ontwerp, ongedateerd</td>
 </tr>
 <tr class="even">
-<td>Diverse organisaties in Suriname slachtoffer van ransomware.</td>
-<td><a href="https://www.waterkant.net/suriname/2020/05/15/diverse-organisaties-in-suriname-slachtoffer-van-ransomware/">waterkant.net</a> · <a href="kopie/waterkant-ransomware-2020.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116140706/https://www.waterkant.net/suriname/2020/05/15/diverse-organisaties-in-suriname-slachtoffer-van-ransomware/#google_vignette">archief</a></td>
-<td>15 mei 2020</td>
+<td>D6</td>
+<td>Suriname kwetsbaar voor internationale cybercriminaliteit: banking-trojans, malware, ransomware.</td>
+<td><a href="https://www.osac.gov/Content/Report/cff1d409-78fb-46af-bd30-2017e0e628f5">osac.gov</a> · <a href="http://web.archive.org/web/20250821050229/https://www.osac.gov/Content/Report/cff1d409-78fb-46af-bd30-2017e0e628f5">archief</a></td>
+<td>17 jul 2025</td>
 </tr>
 <tr class="odd">
-<td>Surinaamse media melden georganiseerde overname van sociale-media- en e-mailaccounts.</td>
-<td><a href="https://latamjournalismreview.org/news/suriname-media-owners-complain-of-organized-cyber-attacks/">latamjournalismreview.org</a> · <a href="kopie/latam-media-aanvallen.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116141153/https://latamjournalismreview.org/news/suriname-media-owners-complain-of-organized-cyber-attacks/">archief</a></td>
-<td>18 sep 2024</td>
-</tr>
-<tr class="even">
-<td>DSB: pintransacties van 3,4 mln (2021, SRD 2 mld) naar 9,7 mln (2025, SRD 11,5 mld); online transacties van 9 mln (2022) naar ruim 17 mln (2025).</td>
-<td><a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92679">starnieuws.com</a> · <a href="kopie/starnieuws-dsb-digitaal.pdf">kopie</a></td>
-<td>2026</td>
-</tr>
-<tr class="odd">
-<td>Bbp per inwoner (IMF World Economic Outlook-raming): USD 7.099 in 2025, USD 18.748 in 2029.</td>
-<td><a href="https://www.lloydsbanktrade.com/en/market-potential/suriname/economy">lloydsbanktrade.com</a> · <a href="kopie/lloyds-suriname-economie.pdf">kopie</a></td>
-<td>2026</td>
-</tr>
-<tr class="even">
-<td>Overmakingen tussen alle banken binnen vijftien minuten, 24 uur per dag en zeven dagen per week; doel eind 2026.</td>
-<td><a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92325">starnieuws.com</a> · <a href="kopie/starnieuws-sneps-247.pdf">kopie</a></td>
-<td>2026</td>
-</tr>
-<tr class="odd">
-<td>IBM/Ponemon 2025: een datalek kost een organisatie in Latijns-Amerika gemiddeld USD 2,51 miljoen.</td>
-<td><a href="https://www.computerweekly.com/es/noticias/366633372/Uso-de-IA-y-automatizacion-reduce-el-costo-de-brechas-de-datos-en-LATAM">computerweekly.com</a> · <a href="kopie/ibm-breach-latam-2025.pdf">kopie</a></td>
-<td>21 okt 2025</td>
-</tr>
-<tr class="even">
-<td>IBM 2025: wereldwijd gemiddelde kosten van een datalek USD 4,44 miljoen.</td>
-<td><a href="https://www.bankinfosecurity.com/study-sees-average-data-breach-cost-fall-to-44-million-a-29088">bankinfosecurity.com</a> · <a href="kopie/ibm-breach-global-2025.pdf">kopie</a></td>
-<td>30 jul 2025</td>
-</tr>
-<tr class="odd">
-<td>GranMorgu (Blok 58): investering circa USD 10,5 mld, FPSO 220.000 vaten per dag, eerste olie 2028.</td>
-<td><a href="https://corporate.totalenergies.no/news-overview/suriname-totalenergies-announces-final-investment-decision-granmorgu-development-block">corporate.totalenergies.no</a> · <a href="kopie/totalenergies-granmorgu-fid.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116140053/https://corporate.totalenergies.no/news-overview/suriname-totalenergies-announces-final-investment-decision-granmorgu-development-block">archief</a></td>
-<td>1 okt 2024</td>
-</tr>
-<tr class="even">
-<td>Staatsolie: GranMorgu op schema voor eerste olie medio 2028.</td>
-<td><a href="https://www.oedigital.com/news/543114-totalenergies-granmorgu-project-on-track-for-mid-2028-first-oil">oedigital.com</a> · <a href="kopie/oedigital-granmorgu-2028.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116140135/https://www.oedigital.com/news/543114-totalenergies-granmorgu-project-on-track-for-mid-2028-first-oil">archief</a></td>
-<td>21 sep 2026</td>
-</tr>
-<tr class="odd">
-<td>De Cyberbeveiligingswet (Nederlandse NIS2) is per 15 augustus 2026 van kracht.</td>
-<td><a href="https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht">rijksoverheid.nl</a> · <a href="kopie/rijksoverheid-cbw-van-kracht.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116143907/https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht">archief</a></td>
-<td>15 aug 2026</td>
-</tr>
-<tr class="even">
-<td>Finabank is als eerste Surinaamse bank ISO/IEC 27001:2022-gecertificeerd.</td>
-<td><a href="https://www.finabanknv.com/media/197480/Persbericht_ISO_Certificering.pdf">finabanknv.com</a> · <a href="kopie/finabank-iso27001.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116143924/https://www.finabanknv.com/media/197480/Persbericht_ISO_Certificering.pdf">archief</a></td>
-<td>15 nov 2024</td>
-</tr>
-<tr class="odd">
+<td>C8</td>
 <td>e-Government (Kabinet van de President) werft drie ambtenaren die worden opgeleid tot SOC Level 1-analist: de overheid bouwt een eigen SOC.</td>
-<td><a href="https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf">gov.sr</a> · <a href="kopie/gov-soc-analisten-vacature.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116143657/https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf">archief</a></td>
+<td><a href="https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf">gov.sr</a> · <a href="https://web.archive.org/web/20261116143657/https://gov.sr/wp-content/uploads/2024/07/2024-06-29_Interne-sollicitatie-oproep_SOC-analisten.pdf">archief</a></td>
 <td>29 jun 2024</td>
 </tr>
 <tr class="even">
-<td>Groei vertraagt door minder goudproductie; rond 4% tot 2028, daarna circa 30% door offshore-olie. Schuld circa 106% bbp.</td>
-<td><a href="https://www.imf.org/en/news/articles/2026/01/28/pr-26025-suriname-imf-executive-board-concludes-2025-article-iv-consultation">imf.org</a> · <a href="kopie/imf-pr-26-025.pdf">kopie</a> · <a href="http://web.archive.org/web/20260204101140/https://www.imf.org/en/news/articles/2026/01/28/pr-26025-suriname-imf-executive-board-concludes-2025-article-iv-consultation">archief</a></td>
-<td>28 jan 2026</td>
+<td>W21</td>
+<td>Staatsolie-directeur: slechts 7% van het eigen personeel heeft een bachelor of hoger; tekort aan geschoold personeel.</td>
+<td><a href="https://oilnow.gy/news/foreign-labour-may-be-needed-to-fill-skills-gap-for-surinames-oil-future-staatsolie-chief">oilnow.gy</a> · <a href="https://web.archive.org/web/20261120134937/https://oilnow.gy/news/foreign-labour-may-be-needed-to-fill-skills-gap-for-surinames-oil-future-staatsolie-chief">archief</a></td>
+<td>28 apr 2025</td>
 </tr>
 <tr class="odd">
-<td>Secmentis biedt pentests, incidentrespons en managed security in Paramaribo, Lelydorp, Brokopondo, Nieuw Nickerie en Moengo.</td>
-<td><a href="https://www.secmentis.com/suriname/paramaribo-cyber-security-services">secmentis.com</a> · <a href="kopie/secmentis-paramaribo.pdf">kopie</a></td>
-<td>opgehaald 16 nov 2026</td>
+<td>R8</td>
+<td>Nationale Digitale Strategie 2023–2030: bijscholing van ICT-personeel in cybersecurity, een nationaal CSIRT en een cybersecurity-skillsframework (doel 2025).</td>
+<td><a href="https://gov.sr/wp-content/uploads/2023/09/Suriname-National-Digital-Strategy-2023-2030.pdf">gov.sr</a> · <a href="https://web.archive.org/web/20261118212930/https://gov.sr/wp-content/uploads/2023/09/Suriname-National-Digital-Strategy-2023-2030.pdf">archief</a></td>
+<td>sep 2023</td>
 </tr>
 <tr class="even">
-<td>Secmentis: managed security, monitoring van IT-infrastructuur.</td>
-<td><a href="https://www.secmentis.com/suriname/services">secmentis.com</a> · <a href="kopie/secmentis-diensten.pdf">kopie</a></td>
-<td>opgehaald 16 nov 2026</td>
+<td>D9</td>
+<td>DSB: pintransacties van 3,4 mln (2021, SRD 2 mld) naar 9,7 mln (2025, SRD 11,5 mld); online transacties van 9 mln (2022) naar ruim 17 mln (2025).</td>
+<td><a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92679">starnieuws.com</a> · <a href="https://web.archive.org/web/20261118212128/https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92679">archief</a></td>
+<td>2026</td>
 </tr>
 <tr class="odd">
-<td>OX88: hardware en diensten voor netwerk, connectiviteit en cybersecurity (firewalls, endpoint, pentests, vulnerability management).</td>
-<td><a href="https://elioplus.com/markdown/profiles/channel-partners/200625/ox88-it-solutions">elioplus.com</a> · <a href="kopie/ox88-elioplus.pdf">kopie</a></td>
-<td>opgehaald 16 nov 2026</td>
+<td>D10</td>
+<td>Overmakingen tussen alle banken binnen vijftien minuten, 24 uur per dag en zeven dagen per week; doel eind 2026.</td>
+<td><a href="https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92325">starnieuws.com</a> · <a href="https://web.archive.org/web/20261118212252/https://www.starnieuws.com/index.php/welcome/index/nieuwsitem/92325">archief</a></td>
+<td>2026</td>
 </tr>
 <tr class="even">
-<td>Rosheuvel &amp; Partners (sinds 1996): IT-beheer, datacenter, cloud, cybersecurity en security assessments.</td>
-<td><a href="https://www.bouncewatch.com/explore/startup/rosheuvel-partners-business-group-nv">bouncewatch.com</a> · <a href="kopie/rosheuvel-bouncewatch.pdf">kopie</a></td>
-<td>opgehaald 16 nov 2026</td>
+<td>P1</td>
+<td>Finabank had op 31 dec 2024 een balanstotaal van SRD 20,6 miljard (circa USD 551 mln bij 37,4 SRD/USD <span class="bronref">(<a href="https://allratestoday.com/central-bank-rates-api/cbvs/" title="CBvS-referentiekoers 13 okt 2026 volgens aggregator: 1 USD = 37,395 SRD (andere bron op dezelfde site: 37,90; officiële CBvS-pagina's blokkeren geautomatiseerd ophalen).">allratestoday.com</a><sup><a href="https://web.archive.org/web/20261118221329/https://allratestoday.com/central-bank-rates-api/cbvs/" title="Gearchiveerde versie (Internet Archive), voor als de bron offline is">archief</a></sup>)</span>).</td>
+<td><a href="https://www.finabanknv.com/media/212225/jaarverslag_fb_2024_1906.pdf">finabanknv.com</a> · <a href="http://web.archive.org/web/20260718202847/https://www.finabanknv.com/media/212225/jaarverslag_fb_2024_1906.pdf">archief</a></td>
+<td>jaarverslag 2024 (pdf), opgehaald 20 nov 2026</td>
 </tr>
 <tr class="odd">
-<td>Datasur (opgericht door Telesur, 2014): datacenter met ISO 27001 en ISO 22301.</td>
-<td><a href="https://datasur.sr/about/">datasur.sr</a> · <a href="kopie/datasur-about.pdf">kopie</a></td>
-<td>opgehaald 16 nov 2026</td>
+<td>P2</td>
+<td>Finabank nettowinst 2024: SRD 249.327 duizend (tabel ‘Profit’, bedragen in duizenden SRD; circa USD 6,7 mln).</td>
+<td><a href="https://www.finabanknv.com/media/212225/jaarverslag_fb_2024_1906.pdf">finabanknv.com</a> · <a href="http://web.archive.org/web/20260718202847/https://www.finabanknv.com/media/212225/jaarverslag_fb_2024_1906.pdf">archief</a></td>
+<td>jaarverslag 2024 (pdf), opgehaald 20 nov 2026</td>
 </tr>
 <tr class="even">
-<td>Telesur en Datasur adverteren cybersecurity, anti-DDoS en ISO 27001-datacenter; geen SOC-dienst genoemd.</td>
-<td><a href="https://telesur.sr/zakelijk/telesur-seogs/telesur-datasur-business-communication-data-management">telesur.sr</a> · <a href="kopie/telesur-datasur-zakelijk.pdf">kopie</a></td>
-<td>archief aug 2024</td>
+<td>P3</td>
+<td>Finabank noemt zichzelf een van de vier systeemrelevante banken van Suriname (dus er zijn vier grote banken; de andere drie zijn niet in deze bron genoemd).</td>
+<td><a href="https://www.finabanknv.com/media/212225/jaarverslag_fb_2024_1906.pdf">finabanknv.com</a> · <a href="http://web.archive.org/web/20260718202847/https://www.finabanknv.com/media/212225/jaarverslag_fb_2024_1906.pdf">archief</a></td>
+<td>jaarverslag 2024 (pdf), opgehaald 20 nov 2026</td>
 </tr>
 <tr class="odd">
-<td>Datasur wil zijn NOC op middellange termijn uitbreiden naar een ‘Service Operations Center’ (servicebeheer en rapportages), geen security-SOC.</td>
-<td><a href="https://datasur.sr/partnership-seshat-trade-solutions-nv/">datasur.sr</a> · <a href="kopie/datasur-noc-naar-soc.pdf">kopie</a> · <a href="https://web.archive.org/web/20261116143716/https://datasur.sr/partnership-seshat-trade-solutions-nv/">archief</a></td>
-<td>opgehaald 16 nov 2026</td>
+<td>P4</td>
+<td>DSB boekte over 2023 een nettowinst van SRD 697,8 mln, waarvan SRD 457 mln vrijval van kredietvoorzieningen (kernwinst dus veel lager).</td>
+<td><a href="https://dgxyn191jteyc.cloudfront.net/assets/persbericht-250522-dsb-keert-srd-200-miljoen-dividend-uit-na-winst-van-srd-698-miljoen_final-250522.pdf">dgxyn191jteyc.cloudfront.net</a> · <a href="https://web.archive.org/web/20261120135105/https://dgxyn191jteyc.cloudfront.net/assets/persbericht-250522-dsb-keert-srd-200-miljoen-dividend-uit-na-winst-van-srd-698-miljoen_final-250522.pdf">archief</a></td>
+<td>22 mei 2025</td>
 </tr>
 <tr class="even">
-<td>Ekco opent kantoor in Trinidad en Tobago (18 banen tot 2027); SOC’s in Dublin, VK en Maleisië.</td>
-<td><a href="https://www.siliconrepublic.com/business/ekco-trinidad-and-tobago-office-caribbean-cybersecurity-ireland">siliconrepublic.com</a> · <a href="kopie/ekco-trinidad.pdf">kopie</a></td>
-<td>12 jan 2026</td>
+<td>P5</td>
+<td>DSB eigen vermogen eind 2023: SRD 3,1 miljard.</td>
+<td><a href="https://dgxyn191jteyc.cloudfront.net/assets/persbericht-250522-dsb-keert-srd-200-miljoen-dividend-uit-na-winst-van-srd-698-miljoen_final-250522.pdf">dgxyn191jteyc.cloudfront.net</a> · <a href="https://web.archive.org/web/20261120135105/https://dgxyn191jteyc.cloudfront.net/assets/persbericht-250522-dsb-keert-srd-200-miljoen-dividend-uit-na-winst-van-srd-698-miljoen_final-250522.pdf">archief</a></td>
+<td>22 mei 2025</td>
 </tr>
 <tr class="odd">
-<td>Energieregulator EAS waarschuwt voor structurele stroomtekorten; energiebesparing mag geen structurele oplossing worden.</td>
-<td><a href="https://keynews.sr/en/electricity-sector-plan-must-protect-suriname-against-a-new-power-crisis/">keynews.sr</a> · <a href="kopie/keynews-stroomtekort.pdf">kopie</a></td>
-<td>29 aug 2026</td>
+<td>P6</td>
+<td>Assuria-groep: nettowinst 2025 USD 36.469.428 (na belasting, aandeelhouders Assuria N.V.).</td>
+<td><a href="https://assuria.sr/media/1ralh3o1/assuria-annual-report-2025.pdf">assuria.sr</a> · <a href="https://web.archive.org/web/20261120135118/https://assuria.sr/media/1ralh3o1/assuria-annual-report-2025.pdf">archief</a></td>
+<td>jaarverslag 2025 (pdf), opgehaald 20 nov 2026</td>
 </tr>
 <tr class="even">
+<td>P7</td>
+<td>Assuria-groep: balanstotaal eind 2025 USD 717.324.448.</td>
+<td><a href="https://assuria.sr/media/1ralh3o1/assuria-annual-report-2025.pdf">assuria.sr</a> · <a href="http://web.archive.org/web/20261120135118/https://assuria.sr/media/1ralh3o1/assuria-annual-report-2025.pdf">archief</a></td>
+<td>jaarverslag 2025 (pdf), opgehaald 20 nov 2026</td>
+</tr>
+<tr class="odd">
+<td>P8</td>
+<td>Assuria rapporteert in USD (functionele en presentatievaluta), dus bedragen P6/P7 zijn USD.</td>
+<td><a href="https://assuria.sr/media/1ralh3o1/assuria-annual-report-2025.pdf">assuria.sr</a> · <a href="http://web.archive.org/web/20261120135118/https://assuria.sr/media/1ralh3o1/assuria-annual-report-2025.pdf">archief</a></td>
+<td>jaarverslag 2025 (pdf), opgehaald 20 nov 2026</td>
+</tr>
+<tr class="even">
+<td>P9</td>
+<td>Staatsolie (met SPCS en GOw2): omzet 2025 USD 832 mln.</td>
+<td><a href="https://sustainability.staatsolie.com/en/news/staatsolie-2025-financial-statements-approved-strong-results-and-us-400-million-contribution-to-the-state-treasury/">sustainability.staatsolie.com</a> · <a href="https://web.archive.org/web/20261120140817/https://sustainability.staatsolie.com/en/news/staatsolie-2025-financial-statements-approved-strong-results-and-us-400-million-contribution-to-the-state-treasury/">archief</a></td>
+<td>15 mei 2026</td>
+</tr>
+<tr class="odd">
+<td>P10</td>
+<td>Staatsolie: winst voor belasting 2025 USD 444 mln.</td>
+<td><a href="https://sustainability.staatsolie.com/en/news/staatsolie-2025-financial-statements-approved-strong-results-and-us-400-million-contribution-to-the-state-treasury/">sustainability.staatsolie.com</a> · <a href="https://web.archive.org/web/20261120140817/https://sustainability.staatsolie.com/en/news/staatsolie-2025-financial-statements-approved-strong-results-and-us-400-million-contribution-to-the-state-treasury/">archief</a></td>
+<td>15 mei 2026</td>
+</tr>
+<tr class="even">
+<td>B20</td>
+<td>SITA-pitchdeck (promotiemateriaal, ontwikkelomgeving-URL) positioneert Suriname als Nederlandstalige outsourcinghub met directe vluchten naar Amsterdam: argument voor een nearshore-kanaal, maar geen bewijs van vraag bij Nederlandse MSSP’s. (Bron: SITA-promotiedeck op een ontwikkelserver van de webbouwer, niet op sita.sr; zwak bewijs.)</td>
+<td><a href="https://25.dev.webberz.com/wp-content/uploads/2026/02/Business-Process-Outsourcing-Pitch-Deck-V3-1.pdf">25.dev.webberz.com</a> · <a href="https://web.archive.org/web/20261118215700/https://25.dev.webberz.com/wp-content/uploads/2026/02/Business-Process-Outsourcing-Pitch-Deck-V3-1.pdf">archief</a></td>
+<td>feb 2026</td>
+</tr>
+<tr class="odd">
+<td>DO25</td>
+<td>Gebruikelijk loon voor een aanmerkelijkbelanghouder: minimaal het hoogste van drie bedragen, waaronder EUR 58.000 in 2026.</td>
+<td><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang">belastingdienst.nl</a> · <a href="http://web.archive.org/web/20260801030756/https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang">archief</a></td>
+<td>Belastingdienst; opgehaald 20 nov 2026</td>
+</tr>
+<tr class="even">
+<td>DO46</td>
+<td>Gebruikelijkloonregeling: een aanmerkelijkbelanghouder wordt geacht een loon te krijgen dat normaal is voor het niveau en de duur van zijn arbeid; de regel geldt dus zodra de oprichter voor de BV werkt, ook zonder WBSO of DHI.</td>
+<td><a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang">belastingdienst.nl</a> · <a href="http://web.archive.org/web/20260801030756/https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/vermogen_en_aanmerkelijk_belang/aanmerkelijk_belang/loon_en_aanmerkelijk_belang/loon_en_aanmerkelijk_belang">archief</a></td>
+<td>Belastingdienst; opgehaald 20 nov 2026</td>
+</tr>
+<tr class="odd">
+<td>S1</td>
 <td>SUMS-SU Maatschappelijke activiteiten: open 1 okt 2026 tot 11 jan 2027 17:00; klein €5.000–€25.000, groot €25.000–€500.000; budget €5,5 mln.</td>
-<td><a href="https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten">rvo.nl</a> · <a href="kopie/rvo-sums-su-maatschappelijk.pdf">kopie</a></td>
+<td><a href="https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten">rvo.nl</a> · <a href="https://web.archive.org/web/20261118211551/https://www.rvo.nl/subsidies-financiering/sums-su-maatschappelijke-activiteiten">archief</a></td>
 <td>1 okt 2026</td>
 </tr>
-<tr class="odd">
-<td>Nederland geeft opnieuw €10 miljoen voor Makandra; projecten moeten een gezamenlijk belang van beide landen dienen.</td>
-<td><a href="https://dwtonline.com/nederland-geeft-opnieuw-10-miljoen-euro-voor-makandra-project/">dwtonline.com</a> · <a href="kopie/dwt-makandra-2.pdf">kopie</a></td>
-<td>24 jul 2026</td>
-</tr>
 <tr class="even">
-<td>DHI Haalbaarheidsstudies: open tot 31 dec 2026; 50% of 70% van de kosten, max €100.000, min €25.000.</td>
-<td><a href="https://www.rvo.nl/subsidies-financiering/dhi-subsidieregeling/dhi-haalbaarheidsstudies">rvo.nl</a> · <a href="kopie/rvo-dhi-haalbaarheid.pdf">kopie</a></td>
-<td>2 mrt 2026</td>
+<td>P11</td>
+<td>V13: er bestaat een Surinaamse organisatie ‘Stichting A Marron KOMPAS’ (actief in het nieuws in 2021).</td>
+<td><a href="https://www.waterkant.net/suriname/2021/07/04/stichting-a-marron-kompas-eist-onmiddellijk-ontslag-directeur-van-telesur/">waterkant.net</a> · <a href="http://web.archive.org/web/20230208103217/https://www.waterkant.net/suriname/2021/07/04/stichting-a-marron-kompas-eist-onmiddellijk-ontslag-directeur-van-telesur/">archief</a></td>
+<td>4 juli 2021</td>
 </tr>
 <tr class="odd">
-<td>EU-project LAC4 (cybercompetentiecentrum, €1,4 mln, sep 2025 – dec 2026) noemt Suriname als projectland; focus vitale infrastructuur.</td>
-<td><a href="https://global-threats.europa.eu/our-projects/lac4-latin-american-and-caribbean-cyber-competence-centre_en">global-threats.europa.eu</a> · <a href="kopie/eu-lac4-competence-centre.pdf">kopie</a></td>
-<td>sep 2025</td>
+<td>P12</td>
+<td>V13: Stichting A Marron Kompas overlegt met de president (overheidsbericht), dus een bekende naam in de Surinaamse beleidswereld.</td>
+<td><a href="https://gov.sr/stichting-a-marron-kompas-en-vids-bespreken-issues-met-president/">gov.sr</a> · <a href="https://web.archive.org/web/20261120135245/https://gov.sr/stichting-a-marron-kompas-en-vids-bespreken-issues-met-president/">archief</a></td>
+<td>datum bericht niet vastgesteld, opgehaald 20 nov 2026</td>
 </tr>
 <tr class="even">
-<td>CBvS organiseerde een Caribische cyberdrill gericht op bescherming van het financiële systeem.</td>
-<td><a href="https://www.cbvs.sr/en/113-general-home/1572-closing-remarks-governor-cbvs-on-the-occasion-of-the-caribbean-cyber-security-cyber-drill-july-4-2017-06-juli-2017">cbvs.sr</a> · <a href="kopie/cbvs-cyberdrill-toespraak.pdf">kopie</a></td>
-<td>6 jul 2017</td>
+<td>P13</td>
+<td>V13: ‘Kompas’ is ook een bestaand Surinaams programma van de Nationale Stichting Kindereducatie Suriname (diagnostiek, remediëring en begeleiding van kind en gezin).</td>
+<td><a href="https://dwtonline.com/elk-kind-in-suriname-moet-worden-gezien-en-begrepen/">dwtonline.com</a> · <a href="https://web.archive.org/web/20261120135310/https://dwtonline.com/elk-kind-in-suriname-moet-worden-gezien-en-begrepen/">archief</a></td>
+<td>datum artikel niet vastgesteld, opgehaald 20 nov 2026</td>
 </tr>
 </tbody>
 </table>
@@ -1040,7 +796,6 @@ Christiaan Verhoef &amp; Erwin Hendriks
   <script src="presentatie_files/libs/revealjs/plugin/notes/notes.js"></script>
   <script src="presentatie_files/libs/revealjs/plugin/search/search.js"></script>
   <script src="presentatie_files/libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="presentatie_files/libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
@@ -1206,29 +961,11 @@ Christiaan Verhoef &amp; Erwin Hendriks
         height: 720,
 
         // Factor of the display size that should remain empty around the content
-        margin: 5.0e-2,
-
-        math: {
-          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
-          config: 'TeX-AMS_HTML-full',
-          tex2jax: {
-            inlineMath: [['\\(','\\)']],
-            displayMath: [['\\[','\\]']],
-            balanceBraces: true,
-            processEscapes: false,
-            processRefs: true,
-            processEnvironments: true,
-            preview: 'TeX',
-            skipTags: ['script','noscript','style','textarea','pre','code'],
-            ignoreClass: 'tex2jax_ignore',
-            processClass: 'tex2jax_process'
-          },
-        },
+        margin: 0,
 
         // reveal.js plugins
         plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
 
-          RevealMath,
           RevealNotes,
           RevealSearch,
           RevealZoom

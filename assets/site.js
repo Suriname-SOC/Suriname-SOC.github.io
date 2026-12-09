@@ -1,45 +1,5 @@
-// SOC Suriname: poort (privacymelding), menu, illustraties en klok.
+// Cyber Academy (SOC Suriname): menu, illustraties en het kompas.
 (function () {
-  var html = document.documentElement;
-
-  // --- Poort: twee luiken met de privacymelding, één keer per bezoek ---
-  var poort = document.getElementById("poort");
-  var openKnop = document.getElementById("poort-open");
-  var achter = document.querySelectorAll(".skip, .top, main, .voet");
-
-  function zetInert(aan) {
-    achter.forEach(function (el) { if (aan) el.setAttribute("inert", ""); else el.removeAttribute("inert"); });
-  }
-
-  function openPoort() {
-    try { sessionStorage.setItem("poort-open", "1"); } catch (e) { /* privévenster: dan volgende pagina opnieuw */ }
-    var snel = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    poort.classList.add("opent");
-    zetInert(false);
-    setTimeout(function () {
-      html.classList.remove("poort-dicht");
-      poort.remove();
-      var h1 = document.querySelector("main h1");
-      if (h1) h1.focus({ preventScroll: true });
-    }, snel ? 260 : 3500);
-  }
-
-  if (poort && html.classList.contains("poort-dicht")) {
-    zetInert(true);
-    openKnop.focus();
-    openKnop.addEventListener("click", openPoort);
-    poort.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") openPoort();
-      if (e.key === "Tab") { // focus binnen de kaart houden
-        var f = poort.querySelectorAll("button, a[href]");
-        var eerste = f[0], laatste = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === eerste) { e.preventDefault(); laatste.focus(); }
-        else if (!e.shiftKey && document.activeElement === laatste) { e.preventDefault(); eerste.focus(); }
-      }
-    });
-  } else if (poort) {
-    poort.remove();
-  }
 
   // --- Menu op smalle schermen ---
   var menuKnop = document.getElementById("menu-knop");
@@ -62,20 +22,49 @@
     illus.forEach(function (el) { el.classList.add("speelt"); });
   }
 
-  // --- Klok: huidige tijd in Paramaribo (UTC-3, geen zomertijd) op de band ---
-  var nu = document.getElementById("nu");
-  var label = document.getElementById("nu-label");
-  if (nu && label) {
-    var zet = function () {
-      var d = new Date();
-      var min = (d.getUTCHours() * 60 + d.getUTCMinutes() - 180 + 1440) % 1440;
-      var pos = min / 1440;
-      nu.style.setProperty("--pos", pos.toFixed(4));
-      label.textContent = "Nu " + String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0") + " in Paramaribo";
-      label.style.transform = pos < 0.15 ? "translateX(-8%)" : pos > 0.85 ? "translateX(-92%)" : "translateX(-50%)";
-      nu.hidden = false;
-    };
-    zet();
-    setInterval(zet, 30000);
-  }
+  // --- Kompas: deuren gaan één voor één open, de naald wijst naar de deur ---
+  // Zonder JS, zonder IntersectionObserver of bij prefers-reduced-motion staan
+  // alle deuren gewoon open (zie style.css). Alleen hier gaan ze eerst dicht.
+  var rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-kompas]").forEach(function (kompas) {
+    var deuren = Array.prototype.slice.call(kompas.querySelectorAll(".deur"));
+    var punten = kompas.querySelectorAll(".k-punt");
+    if (rustig || !("IntersectionObserver" in window) || !deuren.length) return;
+    var hoek = function (d) { return parseFloat(d.getAttribute("data-hoek")) || 0; };
+    var zetNaald = function (h) { kompas.style.setProperty("--naald", h + "deg"); };
+    var eindHoek = parseFloat(kompas.style.getPropertyValue("--naald")) || 0;
+    kompas.classList.add("wacht");
+    zetNaald(hoek(deuren[0]) - 35);
+
+    var gezien = -1, volgende = 0, bezig = false;
+    function pomp() {
+      bezig = true;
+      if (volgende > gezien || volgende >= deuren.length) { bezig = false; return; }
+      bezig = true;
+      var d = deuren[volgende];
+      deuren.forEach(function (x) { x.classList.remove("huidig"); });
+      if (d.classList.contains("op-slot")) {
+        // de naald probeert het slot, het slot rammelt, de naald veert terug
+        zetNaald(hoek(d) - 4);
+        d.classList.add("rammelt");
+        setTimeout(function () { zetNaald(eindHoek); d.classList.remove("rammelt"); }, 1100);
+        volgende = deuren.length; bezig = false;
+        return;
+      }
+      d.classList.add("open", "huidig");
+      if (punten[volgende]) punten[volgende].classList.add("bereikt");
+      zetNaald(hoek(d));
+      volgende++;
+      setTimeout(pomp, 950);
+    }
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (!it.isIntersecting) return;
+        gezien = Math.max(gezien, deuren.indexOf(it.target));
+        io.unobserve(it.target);
+      });
+      if (!bezig) pomp();
+    }, { rootMargin: "0px 0px -15% 0px", threshold: 0.6 });
+    deuren.forEach(function (d) { io.observe(d); });
+  });
 })();

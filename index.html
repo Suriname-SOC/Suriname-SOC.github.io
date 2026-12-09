@@ -3,54 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOC Suriname: SOC en Cyber Academy in Paramaribo</title>
-<meta name="description" content="Lokaal Security Operations Center en Cyber Academy in Paramaribo. Monitoring, incidentrespons op locatie, OSINT en opleiding tot SOC-analist, gebouwd op open source.">
-<meta property="og:title" content="SOC Suriname: SOC en Cyber Academy in Paramaribo">
-<meta property="og:description" content="Lokaal Security Operations Center en Cyber Academy in Paramaribo. Monitoring, incidentrespons op locatie, OSINT en opleiding tot SOC-analist, gebouwd op open source.">
+<title>Cyber Academy Suriname: opleiding richting SOC-analist</title>
+<meta name="description" content="Praktijkopleiding richting SOC-analist niveau 1 voor mensen die al in IT werken. Eerst een Nederlandstalige avondopleiding, daarna besloten groepen.">
+<meta property="og:title" content="Cyber Academy Suriname: opleiding richting SOC-analist">
+<meta property="og:description" content="Praktijkopleiding richting SOC-analist niveau 1 voor mensen die al in IT werken. Eerst een Nederlandstalige avondopleiding, daarna besloten groepen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://suriname-soc.github.io/">
+<meta property="og:site_name" content="Cyber Academy (SOC Suriname)">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://suriname-soc.github.io/assets/og-beeld.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cyber Academy: opleiding richting SOC-analist. Een kompas met vijf genummerde stappen en een hangslot op de zesde.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://suriname-soc.github.io/">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("poort-open"))document.documentElement.classList.add("poort-dicht")}catch(e){}</script>
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://suriname-soc.github.io/#organisatie","name":"Cyber Academy","alternateName":"SOC Suriname","description":"Cyber Academy in oprichting. Nederlandstalige avondopleiding richting SOC-analist niveau 1 en besloten groepen voor werkgevers.","url":"https://suriname-soc.github.io/","logo":"https://suriname-soc.github.io/assets/logo.svg","image":"https://suriname-soc.github.io/assets/og-beeld.png","areaServed":[{"@type":"Country","name":"Suriname"},{"@type":"Country","name":"Nederland"}],"founder":[{"@type":"Person","name":"Christiaan Verhoef","jobTitle":"Oprichter, opleiden"},{"@type":"Person","name":"Erwin Hendriks","jobTitle":"Oprichter, security operations"}]}</script>
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
-
-<div class="poort" id="poort" role="dialog" aria-modal="true" aria-labelledby="poort-titel" aria-describedby="poort-tekst">
-  <div class="luik-paneel links" aria-hidden="true"></div>
-  <div class="luik-paneel rechts" aria-hidden="true"></div>
-  <div class="poort-licht" aria-hidden="true"></div>
-  <div class="poort-kaart">
-    <div class="poort-zegel" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f1be2b" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg></div>
-    <p class="poort-titel" id="poort-titel">Eerst even over uw privacy</p>
-    <div id="poort-tekst">
-      <p>Een beveiligingsbedrijf hoort zelf het goede voorbeeld te geven. Daarom:</p>
-      <ul>
-        <li>geen cookies en geen trackers;</li>
-        <li>geen advertenties of analysediensten;</li>
-        <li>niets geladen van andere servers.</li>
-      </ul>
-    </div>
-    <button type="button" class="knop" id="poort-open">Open de luiken</button>
-    <p class="klein"><a href="privacy.html">Lees de privacyverklaring</a></p>
-  </div>
-</div>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="merk" href="./">
       <img src="assets/logo.svg" alt="" width="34" height="38">
-      <span>SOC Suriname</span>
+      <span class="merk-naam">Cyber Academy <small>SOC Suriname</small></span>
     </a>
     <button type="button" class="menu-knop" id="menu-knop" aria-expanded="false" aria-controls="hoofdmenu">Menu</button>
     <nav id="hoofdmenu" aria-label="Hoofdmenu">
       <ul>
-        <li><a href="diensten.html">Diensten en pakketten</a></li>
         <li><a href="academy.html">Academy</a></li>
+        <li><a href="avondopleiding.html">Avondopleiding</a></li>
+        <li><a href="werkgevers.html">Werkgevers</a></li>
+        <li><a href="diensten.html">Aanbod</a></li>
         <li><a href="over.html">Over ons</a></li>
-        <li><a href="pitch/">Presentatie</a></li>
         <li><a class="nav-cta" href="contact.html">Contact</a></li>
       </ul>
     </nav>
@@ -61,188 +52,18 @@
 <section class="hero">
   <div class="wrap hero-in">
     <div>
-      <p class="status">In oprichting. Pilotplekken voor 2027.</p>
-      <h1 tabindex="-1">Wij houden de wacht over Surinaamse netwerken, vanuit Paramaribo.</h1>
-      <p class="intro">Een Security Operations Center dat aanvallen ziet en stopt, en een Cyber Academy die daarvoor Surinaams talent opleidt. Zelfde taal, zelfde tijdzone, en bij een incident staan we bij u op de stoep.</p>
+      <p class="status">In oprichting</p>
+      <h1 tabindex="-1">Cyber Academy: opleiding richting SOC-analist</h1>
+      <p class="slogan">Eerst mensen. Daarna deur voor deur.</p>
+      <p class="intro">We beginnen klein: met een praktijkopleiding richting SOC-analist niveau 1 voor mensen die al in IT werken. Elke volgende stap zetten we pas als de vorige gelukt is. En werkt iets niet, dan stoppen we op tijd.</p>
       <div class="knoppen">
-        <a class="knop" href="diensten.html#pakketten">Bekijk de pakketten</a>
-        <a class="knop rand" href="academy.html#inschrijven">Schrijf je in voor de Academy</a>
+        <a class="knop" href="avondopleiding.html">Bekijk de Nederlandstalige avondopleiding</a>
+        <a class="knop rand" href="#route">Bekijk de route</a>
       </div>
+      <p class="engels" lang="en">Cybersecurity training: SOC analyst level 1, taught in Dutch, in the Netherlands and Suriname.</p>
     </div>
     <div class="illus-kader">
-      <svg class="illus" viewBox="0 0 480 340" role="img" aria-labelledby="illus-analist-t">
-  <title id="illus-analist-t">Een analist met koptelefoon bewaakt 's avonds drie schermen: logregels, een radar en een melding die wordt afgehandeld.</title>
-  <rect width="480" height="340" rx="12" fill="#183b31"/>
-  <g>
-    <rect x="28" y="22" width="132" height="92" rx="4" fill="#0c221c"/>
-    <g class="sterren" fill="#f8faf8">
-      <circle cx="52" cy="44" r="1.6"/><circle cx="86" cy="36" r="1.2"/><circle cx="118" cy="54" r="1.8"/>
-      <circle cx="140" cy="38" r="1.2"/><circle cx="70" cy="70" r="1.2"/><circle cx="104" cy="84" r="1.5"/>
-    </g>
-    <path d="M118 96c10-6 20-6 30 0" stroke="#f1be2b" stroke-width="2" fill="none" opacity=".7"/>
-    <rect x="28" y="22" width="132" height="92" rx="4" fill="none" stroke="#2c5f4c" stroke-width="5"/>
-    <line x1="94" y1="22" x2="94" y2="114" stroke="#2c5f4c" stroke-width="4"/>
-    <g fill="#1f4a3a"><rect x="6" y="20" width="18" height="96" rx="2"/><rect x="164" y="20" width="18" height="96" rx="2"/></g>
-    <g stroke="#12302a" stroke-width="2"><path d="M8 32h14M8 44h14M8 56h14M8 68h14M8 80h14M8 92h14M8 104h14M166 32h14M166 44h14M166 56h14M166 68h14M166 80h14M166 92h14M166 104h14"/></g>
-  </g>
-  <ellipse class="scherm-gloed" cx="240" cy="258" rx="190" ry="16" fill="#2f6a51" opacity=".45"/>
-  <g>
-    <rect x="62" y="112" width="116" height="78" rx="6" fill="#0c221c" stroke="#2c5f4c" stroke-width="4"/>
-    <clipPath id="clip-log"><rect x="70" y="120" width="100" height="62"/></clipPath>
-    <g clip-path="url(#clip-log)">
-      <g class="scroll-log" fill="#6fae8f">
-        <rect x="72" y="124" width="70" height="4" rx="2"/><rect x="72" y="134" width="52" height="4" rx="2"/>
-        <rect x="72" y="144" width="84" height="4" rx="2" fill="#f1be2b"/><rect x="72" y="154" width="60" height="4" rx="2"/>
-        <rect x="72" y="164" width="76" height="4" rx="2"/><rect x="72" y="174" width="44" height="4" rx="2"/>
-        <rect x="72" y="184" width="70" height="4" rx="2"/><rect x="72" y="194" width="52" height="4" rx="2"/>
-        <rect x="72" y="204" width="84" height="4" rx="2" fill="#f1be2b"/><rect x="72" y="214" width="60" height="4" rx="2"/>
-        <rect x="72" y="224" width="76" height="4" rx="2"/><rect x="72" y="234" width="44" height="4" rx="2"/>
-      </g>
-    </g>
-    <rect x="112" y="190" width="16" height="20" fill="#2c5f4c"/><rect x="96" y="208" width="48" height="6" rx="3" fill="#2c5f4c"/>
-  </g>
-  <g>
-    <rect x="178" y="88" width="124" height="104" rx="6" fill="#0c221c" stroke="#2c5f4c" stroke-width="4"/>
-    <g fill="none" stroke="#2f6a51" stroke-width="1.5"><circle cx="240" cy="140" r="40"/><circle cx="240" cy="140" r="26"/><circle cx="240" cy="140" r="12"/><path d="M200 140h80M240 100v80"/></g>
-    <clipPath id="clip-radar"><circle cx="240" cy="140" r="40"/></clipPath>
-    <g clip-path="url(#clip-radar)"><path class="radar" d="M240 140 L240 98 A42 42 0 0 1 276 118 Z" fill="#6fae8f" opacity=".45"/></g>
-    <circle cx="258" cy="124" r="3.5" fill="#f1be2b"/>
-    <rect x="232" y="192" width="16" height="20" fill="#2c5f4c"/><rect x="214" y="208" width="52" height="6" rx="3" fill="#2c5f4c"/>
-  </g>
-  <g>
-    <rect x="302" y="112" width="116" height="78" rx="6" fill="#0c221c" stroke="#2c5f4c" stroke-width="4"/>
-    <g fill="#2f6a51"><rect x="312" y="122" width="96" height="10" rx="2"/><rect x="312" y="138" width="70" height="6" rx="2"/><rect x="312" y="150" width="82" height="6" rx="2"/></g>
-    <g class="alarm" opacity="0"><rect x="312" y="160" width="96" height="22" rx="4" fill="#b5362b"/><rect x="356" y="164" width="4" height="9" rx="2" fill="#f8faf8"/><circle cx="358" cy="177" r="2" fill="#f8faf8"/></g>
-    <g class="opgelost" opacity="0"><rect x="312" y="160" width="96" height="22" rx="4" fill="#2f6a51"/><path d="M351 171l5 5 10-10" stroke="#f8faf8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <rect x="352" y="190" width="16" height="20" fill="#2c5f4c"/><rect x="336" y="208" width="48" height="6" rx="3" fill="#2c5f4c"/>
-  </g>
-  <rect x="34" y="246" width="412" height="12" rx="3" fill="#2c5f4c"/>
-  <g fill="#1f4a3a"><rect x="52" y="258" width="10" height="82"/><rect x="418" y="258" width="10" height="82"/></g>
-  <path d="M168 246h40l4-8h-48z" fill="#12302a"/>
-  <g>
-    <rect x="188" y="252" width="100" height="88" rx="18" fill="#12302a"/>
-    <path d="M200 340c0-46 14-80 38-80s38 34 38 80z" fill="#1f4a3a"/>
-    <g class="hoofd-knik">
-      <circle cx="238" cy="232" r="22" fill="#6b4430"/>
-      <path d="M216 230c0-16 10-26 22-26s22 10 22 26c-4-8-12-12-22-12s-18 4-22 12z" fill="#1b1410"/>
-      <path d="M213 236c0-22 11-34 25-34s25 12 25 34" stroke="#0c221c" stroke-width="4" fill="none"/>
-      <rect x="208" y="230" width="9" height="16" rx="4" fill="#f1be2b"/><rect x="259" y="230" width="9" height="16" rx="4" fill="#f1be2b"/>
-    </g>
-  </g>
-</svg>
-    </div>
-  </div>
-</section>
-
-<section class="blok donker" aria-labelledby="wacht-kop">
-  <div class="wrap">
-    <div class="sectie-kop">
-      <div>
-        <h2 id="wacht-kop">Dag en nacht iemand die meekijkt</h2>
-        <p class="lede">In een kleine markt zijn er 's nachts weinig meldingen. Daarom draaien we eerst dag- en avonddiensten op kantoor, met een analist op afroep voor de nacht.</p>
-      </div>
-    </div>
-    <figure class="wacht" aria-labelledby="wacht-titel">
-  <figcaption id="wacht-titel">Zo bewaken we een etmaal, in Surinaamse tijd</figcaption>
-  <div class="band" role="img" aria-label="Dagdienst van 8 tot 17 uur, avonddienst van 17 tot 24 uur, 's nachts een analist van dienst op afroep.">
-    <span class="seg nacht" style="--van:0;--tot:8">'s nachts op afroep</span>
-    <span class="seg dag" style="--van:8;--tot:17">dagdienst</span>
-    <span class="seg avond" style="--van:17;--tot:24">avonddienst</span>
-    <span class="nu" id="nu" hidden><span class="nu-label" id="nu-label"></span></span>
-  </div>
-  <div class="uren" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-</figure>
-    <div class="wacht-uitleg">
-      <div><h3>Dagdienst</h3><p>Bewaking, onderzoek van meldingen en overleg met uw IT-afdeling.</p></div>
-      <div><h3>Avonddienst</h3><p>Tot middernacht, wanneer veel aanvallen beginnen en uw eigen team naar huis is.</p></div>
-      <div><h3>Nacht op afroep</h3><p>Een kritieke melding wekt de dienstdoende analist, die direct ingrijpt.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="blok" aria-labelledby="pijlers-kop">
-  <div class="wrap">
-    <div class="sectie-kop">
-      <div>
-        <h2 id="pijlers-kop">Twee dingen tegelijk: bewaken en opleiden</h2>
-        <p class="lede">Het SOC heeft analisten nodig, en die zijn schaars. Dus leiden we ze zelf op. De Academy levert de mensen, het SOC de praktijk.</p>
-      </div>
-    </div>
-    <div class="pijlers">
-      <article class="pijler">
-        <div class="illus-kader"><svg class="illus" viewBox="0 0 480 340" role="img" aria-labelledby="illus-analist-t-2">
-  <title id="illus-analist-t-2">Een analist met koptelefoon bewaakt 's avonds drie schermen: logregels, een radar en een melding die wordt afgehandeld.</title>
-  <rect width="480" height="340" rx="12" fill="#183b31"/>
-  <g>
-    <rect x="28" y="22" width="132" height="92" rx="4" fill="#0c221c"/>
-    <g class="sterren" fill="#f8faf8">
-      <circle cx="52" cy="44" r="1.6"/><circle cx="86" cy="36" r="1.2"/><circle cx="118" cy="54" r="1.8"/>
-      <circle cx="140" cy="38" r="1.2"/><circle cx="70" cy="70" r="1.2"/><circle cx="104" cy="84" r="1.5"/>
-    </g>
-    <path d="M118 96c10-6 20-6 30 0" stroke="#f1be2b" stroke-width="2" fill="none" opacity=".7"/>
-    <rect x="28" y="22" width="132" height="92" rx="4" fill="none" stroke="#2c5f4c" stroke-width="5"/>
-    <line x1="94" y1="22" x2="94" y2="114" stroke="#2c5f4c" stroke-width="4"/>
-    <g fill="#1f4a3a"><rect x="6" y="20" width="18" height="96" rx="2"/><rect x="164" y="20" width="18" height="96" rx="2"/></g>
-    <g stroke="#12302a" stroke-width="2"><path d="M8 32h14M8 44h14M8 56h14M8 68h14M8 80h14M8 92h14M8 104h14M166 32h14M166 44h14M166 56h14M166 68h14M166 80h14M166 92h14M166 104h14"/></g>
-  </g>
-  <ellipse class="scherm-gloed" cx="240" cy="258" rx="190" ry="16" fill="#2f6a51" opacity=".45"/>
-  <g>
-    <rect x="62" y="112" width="116" height="78" rx="6" fill="#0c221c" stroke="#2c5f4c" stroke-width="4"/>
-    <clipPath id="clip-log-2"><rect x="70" y="120" width="100" height="62"/></clipPath>
-    <g clip-path="url(#clip-log-2)">
-      <g class="scroll-log" fill="#6fae8f">
-        <rect x="72" y="124" width="70" height="4" rx="2"/><rect x="72" y="134" width="52" height="4" rx="2"/>
-        <rect x="72" y="144" width="84" height="4" rx="2" fill="#f1be2b"/><rect x="72" y="154" width="60" height="4" rx="2"/>
-        <rect x="72" y="164" width="76" height="4" rx="2"/><rect x="72" y="174" width="44" height="4" rx="2"/>
-        <rect x="72" y="184" width="70" height="4" rx="2"/><rect x="72" y="194" width="52" height="4" rx="2"/>
-        <rect x="72" y="204" width="84" height="4" rx="2" fill="#f1be2b"/><rect x="72" y="214" width="60" height="4" rx="2"/>
-        <rect x="72" y="224" width="76" height="4" rx="2"/><rect x="72" y="234" width="44" height="4" rx="2"/>
-      </g>
-    </g>
-    <rect x="112" y="190" width="16" height="20" fill="#2c5f4c"/><rect x="96" y="208" width="48" height="6" rx="3" fill="#2c5f4c"/>
-  </g>
-  <g>
-    <rect x="178" y="88" width="124" height="104" rx="6" fill="#0c221c" stroke="#2c5f4c" stroke-width="4"/>
-    <g fill="none" stroke="#2f6a51" stroke-width="1.5"><circle cx="240" cy="140" r="40"/><circle cx="240" cy="140" r="26"/><circle cx="240" cy="140" r="12"/><path d="M200 140h80M240 100v80"/></g>
-    <clipPath id="clip-radar-2"><circle cx="240" cy="140" r="40"/></clipPath>
-    <g clip-path="url(#clip-radar-2)"><path class="radar" d="M240 140 L240 98 A42 42 0 0 1 276 118 Z" fill="#6fae8f" opacity=".45"/></g>
-    <circle cx="258" cy="124" r="3.5" fill="#f1be2b"/>
-    <rect x="232" y="192" width="16" height="20" fill="#2c5f4c"/><rect x="214" y="208" width="52" height="6" rx="3" fill="#2c5f4c"/>
-  </g>
-  <g>
-    <rect x="302" y="112" width="116" height="78" rx="6" fill="#0c221c" stroke="#2c5f4c" stroke-width="4"/>
-    <g fill="#2f6a51"><rect x="312" y="122" width="96" height="10" rx="2"/><rect x="312" y="138" width="70" height="6" rx="2"/><rect x="312" y="150" width="82" height="6" rx="2"/></g>
-    <g class="alarm" opacity="0"><rect x="312" y="160" width="96" height="22" rx="4" fill="#b5362b"/><rect x="356" y="164" width="4" height="9" rx="2" fill="#f8faf8"/><circle cx="358" cy="177" r="2" fill="#f8faf8"/></g>
-    <g class="opgelost" opacity="0"><rect x="312" y="160" width="96" height="22" rx="4" fill="#2f6a51"/><path d="M351 171l5 5 10-10" stroke="#f8faf8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <rect x="352" y="190" width="16" height="20" fill="#2c5f4c"/><rect x="336" y="208" width="48" height="6" rx="3" fill="#2c5f4c"/>
-  </g>
-  <rect x="34" y="246" width="412" height="12" rx="3" fill="#2c5f4c"/>
-  <g fill="#1f4a3a"><rect x="52" y="258" width="10" height="82"/><rect x="418" y="258" width="10" height="82"/></g>
-  <path d="M168 246h40l4-8h-48z" fill="#12302a"/>
-  <g>
-    <rect x="188" y="252" width="100" height="88" rx="18" fill="#12302a"/>
-    <path d="M200 340c0-46 14-80 38-80s38 34 38 80z" fill="#1f4a3a"/>
-    <g class="hoofd-knik">
-      <circle cx="238" cy="232" r="22" fill="#6b4430"/>
-      <path d="M216 230c0-16 10-26 22-26s22 10 22 26c-4-8-12-12-22-12s-18 4-22 12z" fill="#1b1410"/>
-      <path d="M213 236c0-22 11-34 25-34s25 12 25 34" stroke="#0c221c" stroke-width="4" fill="none"/>
-      <rect x="208" y="230" width="9" height="16" rx="4" fill="#f1be2b"/><rect x="259" y="230" width="9" height="16" rx="4" fill="#f1be2b"/>
-    </g>
-  </g>
-</svg></div>
-        <h3>Het SOC</h3>
-        <p>Wij lezen mee met uw netwerk, servers en werkplekken. Bij een aanval grijpen we in, en we vertellen u in gewone taal wat er gebeurde.</p>
-        <ul>
-          <li>Monitoring op werkdagen, tot middernacht of de klok rond</li>
-          <li>Incidentrespons, ook op locatie</li>
-          <li>OSINT-scan van uw aanvalsoppervlak</li>
-        </ul>
-        <div class="knoppen">
-          <a class="knop" href="diensten.html#pakketten">Bekijk het aanbod</a>
-        </div>
-      </article>
-      <article class="pijler">
-        <div class="illus-kader"><svg class="illus" viewBox="0 0 480 340" role="img" aria-labelledby="illus-docent-t">
+      <svg class="illus" viewBox="0 0 480 340" role="img" aria-labelledby="illus-docent-t">
   <title id="illus-docent-t">Een docent wijst op een netwerkschema op het whiteboard. Drie cursisten met laptops kijken mee, één steekt een hand op.</title>
   <rect width="480" height="340" rx="12" fill="#183b31"/>
   <rect x="150" y="34" width="300" height="176" rx="6" fill="#f8faf8" stroke="#2c5f4c" stroke-width="6"/>
@@ -291,105 +112,126 @@
     <path d="M360 340c0-30 14-46 36-46s36 16 36 46z" fill="#1f4a3a"/>
     <circle cx="396" cy="276" r="17" fill="#a8714c"/><path d="M379 272c0-12 8-18 17-18s17 6 17 18c-5-4-10-6-17-6s-12 2-17 6z" fill="#1b1410"/>
   </g>
-</svg></div>
-        <h3>De Cyber Academy</h3>
-        <p>In twaalf weken van IT-er naar SOC-analist, met een stage in ons eigen SOC. Werkgevers sturen eigen personeel, en goede deelnemers kunnen bij ons in dienst.</p>
+</svg>
+    </div>
+  </div>
+</section>
+
+<section class="blok donker" id="route" aria-labelledby="route-kop">
+  <div class="wrap">
+    <div class="sectie-kop">
+      <div>
+        <h2 id="route-kop">De route, deur voor deur</h2>
+        <p class="lede">Elke stap is een deur. Een deur gaat pas open als de stap ervoor gelukt is. De laatste deur zit op slot, en die blijft dicht tot de cijfers anders zeggen.</p>
+      </div>
+    </div>
+    <div class="kompas" data-kompas style="--naald:45deg">
+  <div class="kompas-roos"><svg class="kompas-svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><circle cx="120" cy="120" r="116" class="k-schijf"/><circle cx="120" cy="120" r="108" class="k-ring"/><circle cx="120" cy="120" r="92" class="k-ring zacht"/><line x1="120.0" y1="28.0" x2="120.0" y2="36.0" class="k-streep lang"/><line x1="128.0" y1="28.4" x2="127.7" y2="32.3" class="k-streep"/><line x1="136.0" y1="29.4" x2="135.3" y2="33.3" class="k-streep"/><line x1="143.8" y1="31.1" x2="142.8" y2="35.0" class="k-streep"/><line x1="151.5" y1="33.5" x2="150.1" y2="37.3" class="k-streep"/><line x1="158.9" y1="36.6" x2="157.2" y2="40.2" class="k-streep"/><line x1="166.0" y1="40.3" x2="164.0" y2="43.8" class="k-streep"/><line x1="172.8" y1="44.6" x2="170.5" y2="47.9" class="k-streep"/><line x1="179.1" y1="49.5" x2="176.6" y2="52.6" class="k-streep"/><line x1="185.1" y1="54.9" x2="179.4" y2="60.6" class="k-streep lang"/><line x1="190.5" y1="60.9" x2="187.4" y2="63.4" class="k-streep"/><line x1="195.4" y1="67.2" x2="192.1" y2="69.5" class="k-streep"/><line x1="199.7" y1="74.0" x2="196.2" y2="76.0" class="k-streep"/><line x1="203.4" y1="81.1" x2="199.8" y2="82.8" class="k-streep"/><line x1="206.5" y1="88.5" x2="202.7" y2="89.9" class="k-streep"/><line x1="208.9" y1="96.2" x2="205.0" y2="97.2" class="k-streep"/><line x1="210.6" y1="104.0" x2="206.7" y2="104.7" class="k-streep"/><line x1="211.6" y1="112.0" x2="207.7" y2="112.3" class="k-streep"/><line x1="212.0" y1="120.0" x2="204.0" y2="120.0" class="k-streep lang"/><line x1="211.6" y1="128.0" x2="207.7" y2="127.7" class="k-streep"/><line x1="210.6" y1="136.0" x2="206.7" y2="135.3" class="k-streep"/><line x1="208.9" y1="143.8" x2="205.0" y2="142.8" class="k-streep"/><line x1="206.5" y1="151.5" x2="202.7" y2="150.1" class="k-streep"/><line x1="203.4" y1="158.9" x2="199.8" y2="157.2" class="k-streep"/><line x1="199.7" y1="166.0" x2="196.2" y2="164.0" class="k-streep"/><line x1="195.4" y1="172.8" x2="192.1" y2="170.5" class="k-streep"/><line x1="190.5" y1="179.1" x2="187.4" y2="176.6" class="k-streep"/><line x1="185.1" y1="185.1" x2="179.4" y2="179.4" class="k-streep lang"/><line x1="179.1" y1="190.5" x2="176.6" y2="187.4" class="k-streep"/><line x1="172.8" y1="195.4" x2="170.5" y2="192.1" class="k-streep"/><line x1="166.0" y1="199.7" x2="164.0" y2="196.2" class="k-streep"/><line x1="158.9" y1="203.4" x2="157.2" y2="199.8" class="k-streep"/><line x1="151.5" y1="206.5" x2="150.1" y2="202.7" class="k-streep"/><line x1="143.8" y1="208.9" x2="142.8" y2="205.0" class="k-streep"/><line x1="136.0" y1="210.6" x2="135.3" y2="206.7" class="k-streep"/><line x1="128.0" y1="211.6" x2="127.7" y2="207.7" class="k-streep"/><line x1="120.0" y1="212.0" x2="120.0" y2="204.0" class="k-streep lang"/><line x1="112.0" y1="211.6" x2="112.3" y2="207.7" class="k-streep"/><line x1="104.0" y1="210.6" x2="104.7" y2="206.7" class="k-streep"/><line x1="96.2" y1="208.9" x2="97.2" y2="205.0" class="k-streep"/><line x1="88.5" y1="206.5" x2="89.9" y2="202.7" class="k-streep"/><line x1="81.1" y1="203.4" x2="82.8" y2="199.8" class="k-streep"/><line x1="74.0" y1="199.7" x2="76.0" y2="196.2" class="k-streep"/><line x1="67.2" y1="195.4" x2="69.5" y2="192.1" class="k-streep"/><line x1="60.9" y1="190.5" x2="63.4" y2="187.4" class="k-streep"/><line x1="54.9" y1="185.1" x2="60.6" y2="179.4" class="k-streep lang"/><line x1="49.5" y1="179.1" x2="52.6" y2="176.6" class="k-streep"/><line x1="44.6" y1="172.8" x2="47.9" y2="170.5" class="k-streep"/><line x1="40.3" y1="166.0" x2="43.8" y2="164.0" class="k-streep"/><line x1="36.6" y1="158.9" x2="40.2" y2="157.2" class="k-streep"/><line x1="33.5" y1="151.5" x2="37.3" y2="150.1" class="k-streep"/><line x1="31.1" y1="143.8" x2="35.0" y2="142.8" class="k-streep"/><line x1="29.4" y1="136.0" x2="33.3" y2="135.3" class="k-streep"/><line x1="28.4" y1="128.0" x2="32.3" y2="127.7" class="k-streep"/><line x1="28.0" y1="120.0" x2="36.0" y2="120.0" class="k-streep lang"/><line x1="28.4" y1="112.0" x2="32.3" y2="112.3" class="k-streep"/><line x1="29.4" y1="104.0" x2="33.3" y2="104.7" class="k-streep"/><line x1="31.1" y1="96.2" x2="35.0" y2="97.2" class="k-streep"/><line x1="33.5" y1="88.5" x2="37.3" y2="89.9" class="k-streep"/><line x1="36.6" y1="81.1" x2="40.2" y2="82.8" class="k-streep"/><line x1="40.3" y1="74.0" x2="43.8" y2="76.0" class="k-streep"/><line x1="44.6" y1="67.2" x2="47.9" y2="69.5" class="k-streep"/><line x1="49.5" y1="60.9" x2="52.6" y2="63.4" class="k-streep"/><line x1="54.9" y1="54.9" x2="60.6" y2="60.6" class="k-streep lang"/><line x1="60.9" y1="49.5" x2="63.4" y2="52.6" class="k-streep"/><line x1="67.2" y1="44.6" x2="69.5" y2="47.9" class="k-streep"/><line x1="74.0" y1="40.3" x2="76.0" y2="43.8" class="k-streep"/><line x1="81.1" y1="36.6" x2="82.8" y2="40.2" class="k-streep"/><line x1="88.5" y1="33.5" x2="89.9" y2="37.3" class="k-streep"/><line x1="96.2" y1="31.1" x2="97.2" y2="35.0" class="k-streep"/><line x1="104.0" y1="29.4" x2="104.7" y2="33.3" class="k-streep"/><line x1="112.0" y1="28.4" x2="112.3" y2="32.3" class="k-streep"/><path d="M120 120L120.0 58.0L110.8 110.8Z" class="k-blad licht"/><path d="M120 120L120.0 58.0L129.2 110.8Z" class="k-blad donker"/><path d="M120 120L148.3 91.7L120.0 107.0Z" class="k-blad licht"/><path d="M120 120L148.3 91.7L133.0 120.0Z" class="k-blad donker"/><path d="M120 120L182.0 120.0L129.2 110.8Z" class="k-blad licht"/><path d="M120 120L182.0 120.0L129.2 129.2Z" class="k-blad donker"/><path d="M120 120L148.3 148.3L133.0 120.0Z" class="k-blad licht"/><path d="M120 120L148.3 148.3L120.0 133.0Z" class="k-blad donker"/><path d="M120 120L120.0 182.0L129.2 129.2Z" class="k-blad licht"/><path d="M120 120L120.0 182.0L110.8 129.2Z" class="k-blad donker"/><path d="M120 120L91.7 148.3L120.0 133.0Z" class="k-blad licht"/><path d="M120 120L91.7 148.3L107.0 120.0Z" class="k-blad donker"/><path d="M120 120L58.0 120.0L110.8 129.2Z" class="k-blad licht"/><path d="M120 120L58.0 120.0L110.8 110.8Z" class="k-blad donker"/><path d="M120 120L91.7 91.7L107.0 120.0Z" class="k-blad licht"/><path d="M120 120L91.7 91.7L120.0 107.0Z" class="k-blad donker"/><text x="120.0" y="51.0" class="k-letter">N</text><text x="193.0" y="124.0" class="k-letter">O</text><text x="120.0" y="197.0" class="k-letter">Z</text><text x="47.0" y="124.0" class="k-letter">W</text><path d="M23.4 94.1A100 100 0 0 1 190.7 49.3" class="k-route"/><path d="M190.7 49.3A100 100 0 0 1 216.6 94.1" class="k-route dicht"/><g class="k-punt" data-stap="0"><circle cx="23.4" cy="94.1" r="10.5"/><text x="23.4" y="98.1">1</text></g><g class="k-punt" data-stap="1"><circle cx="49.3" cy="49.3" r="10.5"/><text x="49.3" y="53.3">2</text></g><g class="k-punt" data-stap="2"><circle cx="94.1" cy="23.4" r="10.5"/><text x="94.1" y="27.4">3</text></g><g class="k-punt" data-stap="3"><circle cx="145.9" cy="23.4" r="10.5"/><text x="145.9" y="27.4">4</text></g><g class="k-punt" data-stap="4"><circle cx="190.7" cy="49.3" r="10.5"/><text x="190.7" y="53.3">5</text></g><g class="k-punt slot" data-stap="5"><circle cx="216.6" cy="94.1" r="10.5"/><g transform="translate(216.6 94.1)"><path d="M-3.2 -1.2v-2a3.2 3.2 0 0 1 6.4 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="-4.6" y="-1.4" width="9.2" height="7" rx="1.4" fill="currentColor"/></g></g><g class="kompas-naald"><path d="M120 46L128 120H112Z" class="n-noord"/><path d="M120 46L120 120H112Z" class="n-noord schaduw"/><path d="M120 194L128 120H112Z" class="n-zuid"/><path d="M120 194L120 120H112Z" class="n-zuid schaduw"/></g><circle cx="120" cy="120" r="10" class="k-as"/><path transform="translate(112.6 112.4) scale(.62)" class="k-ster" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg></div>
+  <ol class="route">
+    <li class="deur" data-hoek="-75">
+      <span class="kozijn" aria-hidden="true"><span class="doorgang">1</span><span class="blad"></span></span>
+      <div class="deur-tekst">
+        <h3>Voorverkoop van de Nederlandstalige avondopleiding</h3>
+        <p>Tien weken, in de avond. De groep gaat alleen door bij minstens 8 betaalde plaatsen. Lukt dat niet, dan stoppen we.</p>
+      </div>
+    </li>
+    <li class="deur" data-hoek="-45">
+      <span class="kozijn" aria-hidden="true"><span class="doorgang">2</span><span class="blad"></span></span>
+      <div class="deur-tekst">
+        <h3>Gesprekken met banken en werkgevers</h3>
+        <p>We vragen Surinaamse banken en werkgevers wat zij nodig hebben en of ze willen betalen. Pas daarna besluiten we of we investeren.</p>
+      </div>
+    </li>
+    <li class="deur" data-hoek="-15">
+      <span class="kozijn" aria-hidden="true"><span class="doorgang">3</span><span class="blad"></span></span>
+      <div class="deur-tekst">
+        <h3>Besloten groepen in Nederland en Suriname</h3>
+        <p>Werkgevers dragen medewerkers voor en betalen vooruit. Geen open inschrijving: eerst moet de opleiding bewijzen dat ze werkt.</p>
+      </div>
+    </li>
+    <li class="deur" data-hoek="15">
+      <span class="kozijn" aria-hidden="true"><span class="doorgang">4</span><span class="blad"></span></span>
+      <div class="deur-tekst">
+        <h3>Een pakket voor kleine bedrijven, als er vraag is</h3>
+        <p>Mogelijk een eenvoudig beveiligingspakket voor het mkb. Alleen als een vraagtoets laat zien dat ondernemers erom vragen en willen betalen.</p>
+      </div>
+    </li>
+    <li class="deur" data-hoek="45">
+      <span class="kozijn" aria-hidden="true"><span class="doorgang">5</span><span class="blad"></span></span>
+      <div class="deur-tekst">
+        <h3>De Academy gaat open</h3>
+        <p>Open inschrijving komt pas als de eerste groep goed is afgerond: minstens 80% maakt de opleiding af, 75% slaagt, een tweede werkgever betaalt en de marge is minstens 15%.</p>
+      </div>
+    </li>
+    <li class="deur op-slot" data-hoek="75">
+      <span class="kozijn" aria-hidden="true"><span class="doorgang"></span><span class="blad"><svg viewBox="-8 -8 16 16" class="hangslot"><path d="M-3.2 -1.2v-2a3.2 3.2 0 0 1 6.4 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="-4.6" y="-1.4" width="9.2" height="7" rx="1.4" fill="currentColor"/></svg></span></span>
+      <div class="deur-tekst">
+        <h3>SOC: mogelijk later, alleen na een nieuwe doorrekening met een bindend contract</h3>
+        <p class="slot-label">Deur op slot</p>
+        <p>Dit is geen bestemming en geen belofte. In onze berekeningen verliest een eigen SOC nu geld. Daarom bieden we geen bewaking aan.</p>
+      </div>
+    </li>
+  </ol>
+</div>
+    <p class="noot">Eerst lezen? <a href="wat-doet-een-soc-analist.html">Wat doet een SOC-analist?</a> en <a href="cybersecurity-suriname.html">Cybersecurity in Suriname: de stand van zaken</a>.</p>
+  </div>
+</section>
+
+<section class="blok" aria-labelledby="waarom-kop">
+  <div class="wrap">
+    <div class="sectie-kop">
+      <div>
+        <h2 id="waarom-kop">Waarom in deze volgorde</h2>
+        <p class="lede">We hebben eerst uitgerekend wat haalbaar is. De uitkomst: begin met opleiden, toets of mensen willen betalen, en beloof niets wat we nog niet kunnen waarmaken.</p>
+      </div>
+    </div>
+    <div class="kaarten">
+      <div class="kaart"><h3>Opleiden kan klein beginnen</h3><p>Een volle groep betaalt zijn eigen directe kosten. Daar is geen groot gebouw of team voor nodig.</p></div>
+      <div class="kaart"><h3>Eerst bewijs, dan geld</h3><p>Er is nog geen klant en nog geen bedrijf. Daarom toetsen we eerst of mensen een plaats willen kopen, voordat iemand investeert.</p></div>
+      <div class="kaart"><h3>Een SOC vraagt veel klanten</h3><p>Een eigen beveiligingsdienst heeft veel vaste klanten nodig. Zoveel organisaties die dat kunnen betalen, zijn er in Suriname nu niet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blok mist" aria-labelledby="academy-kop">
+  <div class="wrap">
+    <div class="pijlers">
+      <article class="pijler">
+        <h2 class="pijler-kop" id="academy-kop">De Cyber Academy</h2>
+        <p>Een praktijkopleiding richting SOC-analist niveau 1: tien weken les en twee weken praktijk. De leerdoelen zijn afgeleid van de beroepsstandaarden NICE en ECSF; dat is geen erkenning of certificering.</p>
         <ul>
-          <li>Avond- en weekendopleiding met echte meldingen</li>
-          <li>Bewustwordingstraining voor alle medewerkers</li>
-          <li>Maatwerk voor IT-teams en OT in de energiesector</li>
+          <li>Nederlandstalige avondopleiding, nu in voorinschrijving</li>
+          <li>Kleine besloten groepen</li>
+          <li>Oefenen met Wazuh in een afgeschermd oefenlab</li>
         </ul>
         <div class="knoppen">
-          <a class="knop" href="academy.html#inschrijven">Schrijf je in</a>
-          <a class="knop rand" href="academy.html#werkgevers">Voor werkgevers</a>
+          <a class="knop" href="academy.html">Over de opleiding SOC-analist niveau 1</a>
+        </div>
+      </article>
+      <article class="pijler">
+        <h2 class="pijler-kop">Voor werkgevers</h2>
+        <p>Laat eigen IT-medewerkers opleiden in een besloten groep. In Nederland kan dat na de voorverkoop; in Suriname daarna, of eerder alleen klein en volledig vooruitbetaald. U draagt de deelnemers voor en betaalt vooruit.</p>
+        <ul>
+          <li>Groepen van ongeveer tien deelnemers</li>
+          <li>Praktijkopdracht bij uw eigen organisatie</li>
+          <li>Ook als training voor één organisatie</li>
+        </ul>
+        <div class="knoppen">
+          <a class="knop rand" href="werkgevers.html">Medewerkers laten opleiden</a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="blok mist" aria-labelledby="pakket-kop">
-  <div class="wrap">
-    <div class="sectie-kop">
-      <div>
-        <h2 id="pakket-kop">Kies hoe lang we meekijken</h2>
-        <p class="lede">Drie pakketten, dezelfde analisten en dezelfde open-source techniek. U kunt opschalen wanneer u wilt.</p>
-      </div>
-      <a class="knop rand" href="diensten.html#vergelijk">Vergelijk de pakketten</a>
-    </div>
-    <div class="pakketten">
-  <article class="pakket">
-    <span class="label">Startpakket voor pilotklanten</span>
-    <h3>Wacht Basis</h3>
-    <p class="voor">Voor organisaties die beginnen met professionele bewaking.</p>
-    <p class="dekking">Werkdagen, 08:00 tot 17:00</p>
-    <ul>
-      <li>Wazuh op servers en werkplekken</li>
-      <li>Meldingen onderzocht door een analist</li>
-      <li>Kritieke meldingen direct telefonisch doorgegeven</li>
-      <li>Maandrapport in gewone taal</li>
-    </ul>
-    <a class="knop rand" href="contact.html">Vraag een offerte</a>
-  </article>
-  <article class="pakket uitgelicht">
-    <span class="label">Voor banken en dienstverleners</span>
-    <h3>Wacht Plus</h3>
-    <p class="voor">Voor organisaties die ook 's avonds en 's nachts bereikbaar willen zijn.</p>
-    <p class="dekking">Dag en avond tot 24:00, nacht op afroep</p>
-    <ul>
-      <li>Alles uit Wacht Basis</li>
-      <li>Netwerkanalyse met Suricata en Zeek</li>
-      <li>Ingrijpen op afstand, ook 's nachts</li>
-      <li>Kwartaaloverleg en OSINT-scan per jaar</li>
-    </ul>
-    <a class="knop" href="contact.html">Vraag een offerte</a>
-  </article>
-  <article class="pakket">
-    <span class="label later">Volgt later</span>
-    <h3>Wacht Continu</h3>
-    <p class="voor">Voor vitale processen die geen minuut onbewaakt mogen zijn.</p>
-    <p class="dekking">24 uur per dag, 7 dagen per week</p>
-    <ul>
-      <li>Alles uit Wacht Plus</li>
-      <li>Volledige nachtploeg op kantoor</li>
-      <li>Snelste reactietijden, vastgelegd in de SLA</li>
-      <li>Ook voor industriële systemen (OT)</li>
-    </ul>
-    <a class="knop rand" href="contact.html">Zet mij op de lijst</a>
-  </article>
-</div>
-  </div>
-</section>
-
-<section class="blok" aria-labelledby="werkwijze-kop">
-  <div class="wrap">
-    <div class="sectie-kop">
-      <div>
-        <h2 id="werkwijze-kop">Zo sluit u aan</h2>
-        <p class="lede">Van eerste gesprek tot bewaking in vier stappen.</p>
-      </div>
-    </div>
-    <ol class="stappen">
-      <li><h3>Kennismaking</h3><p>We bespreken uw organisatie, systemen en wat u wilt beschermen.</p></li>
-      <li><h3>Nulmeting</h3><p>Een OSINT-scan en een rondgang langs uw netwerk laten zien waar de risico's zitten.</p></li>
-      <li><h3>Aansluiten</h3><p>We plaatsen sensoren en agents, stemmen meldingen af en leggen afspraken vast in een SLA.</p></li>
-      <li><h3>Bewaken en rapporteren</h3><p>Wij kijken mee, grijpen in bij incidenten en bespreken elke maand de stand van zaken.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="blok mist" aria-labelledby="os-kop">
+<section class="blok" aria-labelledby="os-kop">
   <div class="wrap">
     <h2 id="os-kop">Gebouwd op open source</h2>
-    <p class="lede">Beproefde open-source software in plaats van dure licenties. Uw geld gaat naar mensen in Suriname, u zit nooit vast aan één leverancier, en wat we doen is controleerbaar.</p>
+    <p class="lede">We leren met open-source software in plaats van dure licenties. Wat je bij ons leert, kun je daarna ook bij je werkgever gebruiken, zonder vast te zitten aan één leverancier.</p>
     <ul class="stack">
-      <li><strong>Wazuh</strong><span>detectie en monitoring van werkplekken en servers</span></li>
-      <li><strong>OpenSearch</strong><span>opslag en doorzoeken van logs</span></li>
-      <li><strong>Suricata en Zeek</strong><span>analyse van netwerkverkeer</span></li>
-      <li><strong>TheHive en Cortex</strong><span>afhandeling van incidenten</span></li>
-      <li><strong>MISP en OpenCTI</strong><span>dreigingsinformatie delen en ordenen</span></li>
-      <li><strong>SpiderFoot</strong><span>OSINT op uw externe aanvalsoppervlak</span></li>
-      <li><strong>Velociraptor</strong><span>forensisch onderzoek op afstand</span></li>
+      <li><strong>Wazuh</strong><span>het beveiligingssysteem (SIEM) waarin je alarmen leert lezen</span></li>
+      <li><strong>WireGuard</strong><span>beveiligde verbinding met je eigen oefenlab</span></li>
+      <li><strong>MITRE ATT&amp;CK</strong><span>open lijst van aanvalstechnieken, om alarmen te duiden</span></li>
     </ul>
     <p class="noot">Ook deze website is open source. <a href="https://github.com/Suriname-SOC/Suriname-SOC.github.io">Bekijk de broncode op GitHub</a>.</p>
   </div>
@@ -397,10 +239,11 @@
 
 <section class="cta-band" aria-labelledby="cta-kop">
   <div class="wrap">
-    <h2 id="cta-kop">Praat met ons over 2027</h2>
-    <p>We zoeken de eerste organisaties om mee te starten, werkgevers die medewerkers willen laten opleiden, en partners voor de opstart.</p>
+    <h2 id="cta-kop">Doe mee met de eerste stap</h2>
+    <p>We zoeken mensen voor de Nederlandstalige avondopleiding, werkgevers die medewerkers willen laten opleiden, en partners die willen meedenken.</p>
     <div class="knoppen">
-      <a class="knop" href="contact.html">Word pilotklant</a>
+      <a class="knop" href="contact.html#voorinschrijving">Schrijf je voor in voor de avondopleiding</a>
+      <a class="knop rand" href="werkgevers.html">Medewerkers laten opleiden</a>
       <a class="knop rand" href="pitch/">Bekijk de presentatie</a>
     </div>
   </div>
@@ -411,20 +254,28 @@
   <div class="wrap">
     <div class="voet-raster">
       <div>
-        <a class="merk" href="./"><img src="assets/logo.svg" alt="" width="26" height="29"><span>SOC Suriname</span></a>
-        <p>Security Operations Center en Cyber Academy in Paramaribo. Werknaam, het bedrijf is in oprichting.</p>
+        <a class="merk" href="./"><img src="assets/logo.svg" alt="" width="26" height="29"><span class="merk-naam">Cyber Academy <small>SOC Suriname</small></span></a>
+        <p>Cyber Academy in oprichting, in Nederland en Suriname. SOC Suriname is de naam van deze site. Het bedrijf heet voorlopig KOMPAS (werknaam, onder voorbehoud van de KKF-controle) en bestaat nog niet.</p>
       </div>
       <div>
-        <h2>Aanbod</h2>
+        <p class="voet-kop">Opleiden</p>
         <ul>
-          <li><a href="diensten.html#pakketten">SOC-pakketten</a></li>
-          <li><a href="diensten.html#losse-diensten">Losse diensten</a></li>
-          <li><a href="academy.html">Cyber Academy</a></li>
-          <li><a href="academy.html#werkgevers">Voor werkgevers</a></li>
+          <li><a href="academy.html">Opleiding SOC-analist niveau 1</a></li>
+          <li><a href="avondopleiding.html">Avondopleiding cybersecurity</a></li>
+          <li><a href="werkgevers.html">Medewerkers laten opleiden</a></li>
+          <li><a href="diensten.html">Aanbod</a></li>
+          <li><a href="contact.html#voorinschrijving">Voorinschrijving</a></li>
         </ul>
       </div>
       <div>
-        <h2>Organisatie</h2>
+        <p class="voet-kop">Lezen</p>
+        <ul>
+          <li><a href="cybersecurity-suriname.html">Cybersecurity in Suriname</a></li>
+          <li><a href="wat-doet-een-soc-analist.html">Wat doet een SOC-analist?</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="voet-kop">Organisatie</p>
         <ul>
           <li><a href="over.html">Over ons</a></li>
           <li><a href="pitch/">Presentatie</a></li>
@@ -434,7 +285,7 @@
       </div>
     </div>
     <div class="klein">
-      <p>Geen cookies, geen trackers. Lettertypen Bricolage Grotesque en Public Sans onder de SIL Open Font License.</p>
+      <p>Geen cookies, geen trackers, niets van andere servers. <a href="privacy.html">Privacyverklaring</a>. Lettertypen Bricolage Grotesque en Public Sans onder de SIL Open Font License.</p>
       <p><a href="https://github.com/Suriname-SOC/Suriname-SOC.github.io">Broncode op GitHub</a></p>
     </div>
   </div>

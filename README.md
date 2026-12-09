@@ -20,7 +20,7 @@ Lettertypen: Bricolage Grotesque en Public Sans, SIL Open Font License (zie `ass
 
 ## Pagina's bouwen
 
-De pagina's (`index.html`, `diensten.html`, `academy.html`, `over.html`, `contact.html`, `privacy.html`) worden gegenereerd uit `bron/`. Kop, privacymelding, menu en voet staan in `bron/bouw.py`; de inhoud per pagina in `bron/pagina-*.html`, gedeelde blokken in `bron/deel-*.html` en de illustraties in `bron/*.svg`.
+De pagina's (`index.html`, `academy.html`, `avondopleiding.html`, `werkgevers.html`, `diensten.html`, `cybersecurity-suriname.html`, `wat-doet-een-soc-analist.html`, `over.html`, `contact.html`, `privacy.html`) worden gegenereerd uit `bron/`. Kop (met og-tags en JSON-LD), menu en voet staan in `bron/bouw.py`; de inhoud per pagina in `bron/pagina-*.html`, gedeelde blokken in `bron/deel-*.html` en de illustraties in `bron/*.svg`.
 
 ```sh
 python3 bron/bouw.py
