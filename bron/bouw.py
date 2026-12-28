@@ -28,9 +28,9 @@ PAGINAS = [
     ("index.html", "home", "Cyber Academy Suriname: opleiding richting SOC-analist",
      "Praktijkopleiding richting SOC-analist niveau 1 voor mensen die al in IT werken. Eerst een Nederlandstalige avondopleiding, daarna besloten groepen."),
     ("academy.html", "academy", "Cyber Academy: instapopleiding SOC-analist niveau 1",
-     "Circa 110 uur les in tien weken plus twee weken praktijk, in kleine besloten groepen. Voorinschrijving open; via deze site betaal je niets."),
+     "Circa 110 uur studie in tien weken plus twee weken praktijk, in kleine besloten groepen. Voorinschrijving open; via deze site betaal je niets."),
     ("avondopleiding.html", "avondopleiding", "Cyber Academy: cybersecurity opleiding in de avond",
-     "Naast je werk van IT naar security. Tien weken, circa 11 uur les per week, in het Nederlands. Gaat door bij minstens 8 betaalde plaatsen."),
+     "Naast je werk van IT naar security. Tien weken, circa 11 uur studie per week, in het Nederlands. Gaat door bij minstens 8 betaalde plaatsen."),
     ("werkgevers.html", "werkgevers", "Cyber Academy: cybersecurity training voor medewerkers",
      "Cybersecurity training voor uw IT-medewerkers, richting SOC-analist niveau 1: in een besloten groep van circa tien of in uw organisatie. Met vooruitbetaling."),
     ("diensten.html", "diensten", "Cyber Academy: aanbod nu en later",
@@ -199,12 +199,12 @@ SCHEMA = {
     "index.html": [ORGANISATIE],
     "academy.html": [cursus(
         "SOC-analist niveau 1: instapopleiding",
-        "Praktijkopleiding voor mensen die al in IT werken. Circa 110 uur les in tien weken, daarna twee weken "
+        "Praktijkopleiding voor mensen die al in IT werken. Circa 110 uur studie in tien weken, waarvan 50 uur live les, daarna twee weken "
         "praktijk in een afgeschermd oefenlab. Leerdoelen afgeleid van de beroepsprofielen NICE en ECSF; geen "
         "erkenning of certificering.")],
     "avondopleiding.html": [cursus(
         "SOC-analist niveau 1: Nederlandstalige avondopleiding",
-        "Avondopleiding in het Nederlands voor mensen die al in IT werken. Circa 110 uur les in tien weken, "
+        "Avondopleiding in het Nederlands voor mensen die al in IT werken. Circa 110 uur studie in tien weken, "
         "ongeveer 11 uur per week, daarna twee weken praktijk. Gaat alleen door bij minstens 8 betaalde plaatsen.")],
 }
 
